@@ -187,6 +187,26 @@ export interface Translations {
     btnSubmit: string;
     privacyNote: string;
   };
+  clients: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    ariaListLabel: string;
+    pillars: {
+      title: string;
+      desc: string;
+    }[];
+  };
+  team: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    ariaTitle: string;
+    ariaList: string;
+    photoPlaceholder: string;
+    placeholderNote: string;
+    roles: Record<string, string>;
+  };
   footer: {
     brandDesc: string;
     servicesTitle: string;

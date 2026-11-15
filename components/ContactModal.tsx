@@ -16,14 +16,18 @@ export interface ContactModalProps {
 export default function ContactModal({
   isOpen,
   onClose,
-  serviceTitle = "Gratis",
-  category = "Konsultasi",
+  serviceTitle,
+  category,
 }: ContactModalProps) {
-  const { dict } = useLanguage();
+  const { language, dict } = useLanguage();
+  const defaultCategory = category || dict.contactModal.freeBadge;
+  const defaultServiceTitle = serviceTitle || (language === "en" ? "Consultation" : "Gratis");
   const [emailOrPhone, setEmailOrPhone] = useState("");
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
-  const [serviceType, setServiceType] = useState("Website Company Profile");
+  const [serviceType, setServiceType] = useState("");
+
+  const activeServiceType = serviceType || dict.contactModal.serviceOptions[0];
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -52,19 +56,28 @@ export default function ContactModal({
   };
 
   const getWaUrl = () => {
+    if (language === "en") {
+      let msg = `Hello IDEA.support, I would like to request a free consultation regarding a digital project.\n`;
+      if (name) msg += `• Name: ${name}\n`;
+      if (emailOrPhone) msg += `• Contact: ${emailOrPhone}\n`;
+      msg += `• Service: ${activeServiceType || defaultServiceTitle}\n`;
+      if (note) msg += `• Project details: ${note}\n`;
+      msg += `Please let me know your available schedule and recommendations. Thank you!`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
     let msg = `Halo IDEA.support, saya ingin konsultasi gratis mengenai proyek digital.\n`;
     if (name) msg += `• Nama: ${name}\n`;
     if (emailOrPhone) msg += `• Kontak: ${emailOrPhone}\n`;
-    msg += `• Layanan: ${serviceType || serviceTitle}\n`;
+    msg += `• Layanan: ${activeServiceType || defaultServiceTitle}\n`;
     if (note) msg += `• Kebutuhan: ${note}\n`;
     msg += `Mohon info jadwal dan rekomendasi solusinya. Terima kasih!`;
     return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
 
   const modalHeading =
-    serviceTitle === "Gratis" || serviceTitle === "Consultation"
+    defaultServiceTitle === "Gratis" || defaultServiceTitle === "Consultation" || !serviceTitle
       ? dict.contactModal.consultFree
-      : `${dict.contactModal.consultPrefix} ${serviceTitle}`;
+      : `${dict.contactModal.consultPrefix} ${defaultServiceTitle}`;
 
   return (
     <div
@@ -93,7 +106,7 @@ export default function ContactModal({
         <div className="flex items-center gap-2 mb-3">
           <IdeaSupportLogo variant="primary" size="sm" showText={false} />
           <span className="text-[11px] font-bold text-[#004CD3] bg-[#EDF5FE] px-3 py-1 rounded-full border border-[#D0E3F8] uppercase tracking-wider">
-            {category}
+            {defaultCategory}
           </span>
         </div>
 
@@ -151,7 +164,7 @@ export default function ContactModal({
                 {dict.contactModal.serviceLabel}
               </label>
               <select
-                value={serviceType}
+                value={activeServiceType}
                 onChange={(e) => setServiceType(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-[#004CD3] focus:ring-2 focus:ring-[#004CD3]/20 outline-none transition-all bg-white"
               >

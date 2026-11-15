@@ -16,7 +16,7 @@ export default function Navbar({ activePage }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const pathname = usePathname();
-  const { dict } = useLanguage();
+  const { language, dict } = useLanguage();
 
   const navItems = [
     { key: "home", label: dict.nav.home, href: "/" },
@@ -53,7 +53,7 @@ export default function Navbar({ activePage }: NavbarProps) {
     <header className="w-full pt-4 md:pt-6 px-4 sm:px-6 min-[1340px]:px-0 max-w-[1298px] mx-auto relative z-50">
       <div className="w-full flex items-center gap-3 sm:gap-3.5 md:gap-4">
         <nav
-          aria-label="Navigasi Utama"
+          aria-label={language === "en" ? "Main Navigation" : "Navigasi Utama"}
           className="flex-1 min-w-0 h-[64px] sm:h-[72px] bg-white rounded-full px-3.5 sm:px-6 flex items-center justify-between shadow-sm border border-gray-100 transition-all duration-200"
         >
           {/* Brand Logo */}
@@ -103,7 +103,15 @@ export default function Navbar({ activePage }: NavbarProps) {
               className="flex lg:hidden text-gray-700 p-2 rounded-full hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004CD3]"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
-              aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu navigasi"}
+              aria-label={
+                mobileMenuOpen
+                  ? language === "en"
+                    ? "Close menu"
+                    : "Tutup menu"
+                  : language === "en"
+                  ? "Open navigation menu"
+                  : "Buka menu navigasi"
+              }
             >
               {mobileMenuOpen ? (
                 <svg

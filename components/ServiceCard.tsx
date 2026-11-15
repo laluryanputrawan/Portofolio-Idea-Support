@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/lib/i18n/context";
 
 export interface ServiceItem {
   id: string;
@@ -17,6 +18,8 @@ export interface ServiceCardProps {
 }
 
 export default function ServiceCard({ service, onContact }: ServiceCardProps) {
+  const { dict } = useLanguage();
+
   return (
     <div className="bg-white rounded-2xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:shadow-md hover:border-[#004CD3]/40 transition-all duration-200 flex flex-col justify-between h-full">
       <div>
@@ -63,7 +66,7 @@ export default function ServiceCard({ service, onContact }: ServiceCardProps) {
           onClick={() => onContact(service)}
           className="border border-[#004CD3] text-[#004CD3] bg-white hover:bg-[#004CD3] hover:text-white rounded-full px-6 py-2 text-xs sm:text-[13px] font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004CD3] cursor-pointer"
         >
-          Hubungi Kami
+          {dict.nav.contactUs}
         </button>
       </div>
     </div>

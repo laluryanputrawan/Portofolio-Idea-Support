@@ -3,6 +3,7 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useLanguage } from "@/lib/i18n/context";
 
 interface TeamMemberItem {
   id: number;
@@ -55,6 +56,8 @@ const teamMembers: TeamMemberItem[] = [
 ];
 
 export default function TimPage() {
+  const { dict } = useLanguage();
+
   return (
     <div className="min-h-screen flex flex-col justify-between bg-transparent selection:bg-[#004CD3] selection:text-white">
       {/* Top Navbar */}
@@ -64,7 +67,7 @@ export default function TimPage() {
       <main className="flex-1 pb-16 sm:pb-24 pt-10 sm:pt-14">
         {/* Header Section */}
         <section
-          aria-label="Judul Halaman Tim"
+          aria-label={dict.team.ariaTitle}
           className="text-center px-4 sm:px-6 max-w-4xl mx-auto mb-10 sm:mb-12"
         >
           {/* Badge Pill: Tim idea.support */}
@@ -74,24 +77,24 @@ export default function TimPage() {
               aria-hidden="true"
             />
             <span className="text-xs sm:text-[13px] font-medium text-slate-800">
-              Tim idea.support
+              {dict.team.badge}
             </span>
           </div>
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl font-bold text-[#004CD3] tracking-tight">
-            Tim
+            {dict.team.title}
           </h1>
 
           {/* Subtitle */}
           <p className="mt-3.5 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Kenali tim di balik ide dan produk digital.
+            {dict.team.subtitle}
           </p>
         </section>
 
         {/* 3-Column Team Grid matching Screenshot */}
         <section
-          aria-label="Daftar Anggota Tim"
+          aria-label={dict.team.ariaList}
           className="max-w-[1298px] mx-auto px-4 sm:px-6 min-[1340px]:px-0"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -129,10 +132,10 @@ export default function TimPage() {
                       </div>
 
                       <span className="font-semibold text-slate-700 text-sm sm:text-[15px] mb-1">
-                        Foto anggota
+                        {dict.team.photoPlaceholder}
                       </span>
                       <span className="text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-wider uppercase">
-                        PLACEHOLDER · DAPAT DIGANTI
+                        {dict.team.placeholderNote}
                       </span>
                     </>
                   )}
@@ -145,7 +148,7 @@ export default function TimPage() {
                       {member.name}
                     </h3>
                     <p className="text-sm text-slate-500 font-normal mt-1">
-                      {member.role}
+                      {dict.team.roles[member.name] || member.role}
                     </p>
                   </div>
 

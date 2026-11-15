@@ -829,6 +829,43 @@ export const enTranslations: Translations = {
     btnSubmit: "Send Inquiry via WhatsApp",
     privacyNote: "Your privacy is protected. We will never share your information with third parties.",
   },
+  clients: {
+    badge: "Our Clients",
+    title: "Trusted by Over 10+ Growing Businesses",
+    subtitle:
+      "We take pride in being trusted by diverse businesses and institutions to design and build high-performance digital products.",
+    ariaListLabel: "Client Logos List",
+    pillars: [
+      {
+        title: "Long-Term Partnership",
+        desc: "We guide you from initial discovery all the way through post-launch with ongoing maintenance and continuous improvements.",
+      },
+      {
+        title: "Fast & Scalable Solutions",
+        desc: "Clean code architecture and responsive design engineered to scale effortlessly as your business grows.",
+      },
+      {
+        title: "Transparent Communication",
+        desc: "Clear milestones, structured updates, and regular progress reports ensure expectations are always met.",
+      },
+    ],
+  },
+  team: {
+    badge: "idea.support Team",
+    title: "Our Team",
+    subtitle: "Meet the multidisciplinary team turning ideas into impactful digital products.",
+    ariaTitle: "Team Page Header",
+    ariaList: "Team Members List",
+    photoPlaceholder: "Member photo",
+    placeholderNote: "PLACEHOLDER · REPLACEABLE",
+    roles: {
+      "Agus": "BackEnd Developer",
+      "Gibran": "BackEnd Developer",
+      "Ryan": "UI/UX Designer",
+      "Erdit": "FrontEnd Developer",
+      "Agil": "FrontEnd Developer",
+    },
+  },
   footer: {
     brandDesc:
       "Professional web and mobile application engineering services for businesses, brands, and institutions across Indonesia and beyond.",

@@ -5,8 +5,10 @@ import Navbar from "@/components/Navbar";
 import PageHeader from "@/components/PageHeader";
 import { DompuLogo, LawyerLogo, QuickTopUpLogo, RaevelLogo } from "@/components/ClientLogos";
 import Footer from "@/components/Footer";
+import { useLanguage } from "@/lib/i18n/context";
 
 export default function KlienKamiPage() {
+  const { dict } = useLanguage();
   const logos = [
     { id: "dompu-1", component: <DompuLogo /> },
     { id: "lawyer-1", component: <LawyerLogo /> },
@@ -31,14 +33,14 @@ export default function KlienKamiPage() {
       <main className="flex-1 pb-16 sm:pb-24">
         {/* Page Header */}
         <PageHeader
-          badgeText="Klien Kami"
-          titleBlue="Lebih dari 10 ++ Bisnis Percaya Kami"
-          subtitle="Kami bangga telah dipercaya oleh berbagai bisnis dan institusi dalam merancang serta mengembangkan produk digital berkualitas."
+          badgeText={dict.clients.badge}
+          titleBlue={dict.clients.title}
+          subtitle={dict.clients.subtitle}
         />
 
         {/* White Horizontal Client Logos Area with Infinite Moving Animation */}
         <section
-          aria-label="Daftar Logo Klien"
+          aria-label={dict.clients.ariaListLabel}
           className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-2"
         >
           <div className="relative w-full bg-white rounded-2xl sm:rounded-3xl border border-[#D0E3F8] shadow-sm py-7 sm:py-10 px-4 sm:px-6 overflow-hidden">
@@ -97,10 +99,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                Kemitraan Jangka Panjang
+                {dict.clients.pillars[0]?.title}
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                Kami mendampingi proses mulai dari fase inisiasi hingga pasca peluncuran dengan pemeliharaan teratur.
+                {dict.clients.pillars[0]?.desc}
               </p>
             </div>
 
@@ -111,10 +113,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                Solusi Cepat & Terukur
+                {dict.clients.pillars[1]?.title}
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                Arsitektur kode dan desain yang fleksibel, siap beradaptasi dengan skala bisnis yang berkembang.
+                {dict.clients.pillars[1]?.desc}
               </p>
             </div>
 
@@ -125,10 +127,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                Komunikasi Transparan
+                {dict.clients.pillars[2]?.title}
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                Update berkala dan laporan progres mingguan memastikan target selalu tercapai sesuai kesepakatan.
+                {dict.clients.pillars[2]?.desc}
               </p>
             </div>
           </div>

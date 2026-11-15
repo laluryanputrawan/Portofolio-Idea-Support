@@ -829,6 +829,43 @@ export const idTranslations: Translations = {
     btnSubmit: "Kirim Pesan via WhatsApp",
     privacyNote: "Privasi Anda terjamin. Data tidak akan dibagikan ke pihak ketiga.",
   },
+  clients: {
+    badge: "Klien Kami",
+    title: "Lebih dari 10 ++ Bisnis Percaya Kami",
+    subtitle:
+      "Kami bangga telah dipercaya oleh berbagai bisnis dan institusi dalam merancang serta mengembangkan produk digital berkualitas.",
+    ariaListLabel: "Daftar Logo Klien",
+    pillars: [
+      {
+        title: "Kemitraan Jangka Panjang",
+        desc: "Kami mendampingi proses mulai dari fase inisiasi hingga pasca peluncuran dengan pemeliharaan teratur.",
+      },
+      {
+        title: "Solusi Cepat & Terukur",
+        desc: "Arsitektur kode dan desain yang fleksibel, siap beradaptasi dengan skala bisnis yang berkembang.",
+      },
+      {
+        title: "Komunikasi Transparan",
+        desc: "Update berkala dan laporan progres mingguan memastikan target selalu tercapai sesuai kesepakatan.",
+      },
+    ],
+  },
+  team: {
+    badge: "Tim idea.support",
+    title: "Tim",
+    subtitle: "Kenali tim di balik ide dan produk digital.",
+    ariaTitle: "Judul Halaman Tim",
+    ariaList: "Daftar Anggota Tim",
+    photoPlaceholder: "Foto anggota",
+    placeholderNote: "PLACEHOLDER · DAPAT DIGANTI",
+    roles: {
+      "Agus": "BackEnd Developer",
+      "Gibran": "BackEnd Developer",
+      "Ryan": "UI/UX Designer",
+      "Erdit": "FrontEnd Developer",
+      "Agil": "FrontEnd Developer",
+    },
+  },
   footer: {
     brandDesc:
       "Jasa pembuatan website dan aplikasi profesional untuk bisnis, UMKM, brand, dan perusahaan di seluruh Indonesia.",
