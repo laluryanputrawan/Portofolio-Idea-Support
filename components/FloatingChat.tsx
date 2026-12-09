@@ -75,7 +75,7 @@ export default function FloatingChat() {
         <div
           role="dialog"
           aria-label={copy.btnLabel}
-          className="fixed z-40 right-4 left-4 sm:left-auto md:right-6 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] md:bottom-[5.25rem] sm:w-[350px] bg-white rounded-3xl border border-[#D0E3F8] shadow-[0_24px_60px_-12px_rgba(0,45,115,0.28)] overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200"
+          className="hidden md:block fixed z-40 right-6 bottom-[5.25rem] w-[350px] bg-white rounded-3xl border border-[#D0E3F8] shadow-[0_24px_60px_-12px_rgba(0,45,115,0.28)] overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-[#004CD3] to-[#0062E0] px-5 py-4 text-white flex items-center justify-between gap-3">
@@ -159,7 +159,7 @@ export default function FloatingChat() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={copy.btnLabel}
-        className="fixed z-40 right-4 md:right-6 bottom-[calc(4.85rem+env(safe-area-inset-bottom))] md:bottom-6 inline-flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-[#0B1221]/95 backdrop-blur-xl text-white border border-[#3B82F6]/60 hover:border-[#60A5FA] shadow-[0_12px_32px_-6px_rgba(0,60,160,0.45)] hover:shadow-[0_16px_38px_-6px_rgba(0,98,224,0.6)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
+        className="hidden md:inline-flex fixed z-40 right-6 bottom-6 items-center gap-2.5 px-5 py-3 rounded-full bg-[#0B1221]/95 backdrop-blur-xl text-white border border-[#3B82F6]/60 hover:border-[#60A5FA] shadow-[0_12px_32px_-6px_rgba(0,60,160,0.45)] hover:shadow-[0_16px_38px_-6px_rgba(0,98,224,0.6)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
       >
         <svg
           className="w-5 h-5 text-[#60A5FA] shrink-0"
