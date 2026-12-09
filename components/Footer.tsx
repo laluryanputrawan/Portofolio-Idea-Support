@@ -5,17 +5,18 @@ import Link from "next/link";
 import IdeaSupportLogo from "./IdeaSupportLogo";
 import { useLanguage } from "@/lib/i18n/context";
 
-const WA_NUMBER = "6285770037803";
+const WA_NUMBER = "6285111247285";
 const CURRENT_YEAR = 2026;
 
 export default function Footer() {
   const { dict } = useLanguage();
+  const midIndex = Math.ceil(dict.footer.servicesList.length / 2);
 
   return (
     <footer
       id="kontak"
       aria-label="Footer"
-      className="w-full mt-auto bg-[#004CD3] text-white border-t border-[#003B86] relative overflow-hidden"
+      className="w-full mt-auto bg-[#004CD3] text-white border-t border-[#003B86] relative overflow-hidden pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0"
     >
       <div className="w-full max-w-[1536px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 pt-16 sm:pt-20 pb-0 relative z-10">
         {/* Top 3-Column Layout — Full & Spacious */}
@@ -44,7 +45,7 @@ export default function Footer() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 sm:gap-x-10 gap-y-3">
               {/* Sub-column 1 */}
               <ul className="space-y-3">
-                {dict.footer.servicesList.slice(0, 3).map((item, idx) => (
+                {dict.footer.servicesList.slice(0, midIndex).map((item, idx) => (
                   <li key={idx}>
                     <Link
                       href="/layanan"
@@ -58,7 +59,7 @@ export default function Footer() {
 
               {/* Sub-column 2 */}
               <ul className="space-y-3">
-                {dict.footer.servicesList.slice(3, 6).map((item, idx) => (
+                {dict.footer.servicesList.slice(midIndex).map((item, idx) => (
                   <li key={idx}>
                     <Link
                       href="/layanan"
@@ -96,7 +97,7 @@ export default function Footer() {
                     WhatsApp
                   </div>
                   <div className="text-[11px] text-blue-100 truncate mt-0.5">
-                    +62 857-7003-7803
+                    +62 851-1124-7285
                   </div>
                 </div>
               </a>
@@ -142,8 +143,8 @@ export default function Footer() {
                 className="bg-[#003B86] border border-white/15 hover:border-white/30 rounded-2xl p-3 sm:p-3.5 flex items-center gap-3 transition-all hover:bg-[#003478] group shadow-xs"
               >
                 <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                  <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z" />
+                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z" />
                   </svg>
                 </div>
                 <div className="min-w-0">
@@ -166,7 +167,7 @@ export default function Footer() {
                 <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                     <circle cx="12" cy="12" r="10" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                   </svg>
                 </div>
                 <div className="min-w-0">

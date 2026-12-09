@@ -7,32 +7,20 @@ import Footer from "@/components/Footer";
 import ClientLogos from "@/components/ClientLogos";
 import { useLanguage } from "@/lib/i18n/context";
 
-// Data 5 Anggota Tim Inti
+// Data Anggota Tim Inti
 const teamMembers = [
   {
     name: "Agus",
     roleDefault: "BackEnd Developer",
     initials: "AG",
+    image: "/assets/agus.png",
     accentGradient: "from-[#009EDB] via-[#0074CD] to-[#004CD3]",
-  },
-  {
-    name: "Gibran",
-    roleDefault: "BackEnd Developer",
-    initials: "GB",
-    accentGradient: "from-[#04132B] via-[#0A254E] to-[#004CD3]",
   },
   {
     name: "Ryan",
     roleDefault: "UI/UX Designer",
     initials: "RY",
     image: "/assets/ryan.png",
-    accentGradient: "from-[#009EDB] via-[#0074CD] to-[#004CD3]",
-  },
-  {
-    name: "Erdit",
-    roleDefault: "FrontEnd Developer",
-    initials: "ED",
-    image: "/assets/erdit.png",
     accentGradient: "from-[#04132B] via-[#0A254E] to-[#004CD3]",
   },
   {
@@ -41,6 +29,13 @@ const teamMembers = [
     initials: "AL",
     image: "/assets/agil.png",
     accentGradient: "from-[#009EDB] via-[#0074CD] to-[#004CD3]",
+  },
+  {
+    name: "Khaeri",
+    roleDefault: "BackEnd Developer",
+    initials: "KH",
+    image: "/assets/khaeri.png",
+    accentGradient: "from-[#04132B] via-[#0A254E] to-[#004CD3]",
   },
 ];
 
@@ -207,7 +202,7 @@ export default function TentangKamiPage() {
 
         <div className="max-w-[1298px] mx-auto px-4 sm:px-6 min-[1340px]:px-0 space-y-16 sm:space-y-24">
           {/* ══════════════════════════════════════════════════════════
-              SECTION 4: TIM KAMI (5 ANGGOTA TIM DALAM SATU BARIS)
+              SECTION 4: TIM KAMI (ANGGOTA TIM DALAM SATU BARIS)
           ══════════════════════════════════════════════════════════ */}
           <section aria-label="Tim Kami">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -226,8 +221,8 @@ export default function TentangKamiPage() {
               </p>
             </div>
 
-            {/* 5 Column Grid pada Desktop */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
+            {/* 4 Column Grid pada Desktop */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 max-w-5xl mx-auto">
               {teamMembers.map((member, idx) => {
                 const localizedRole = dict.about.teamRoles[member.name] || member.roleDefault;
                 return (

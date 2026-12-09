@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/lib/i18n/context";
 
-const WA_NUMBER = "6285770037803";
+const WA_NUMBER = "6285111247285";
 
 export default function KontakPage() {
   const { language, dict } = useLanguage();
@@ -91,7 +91,7 @@ export default function KontakPage() {
                   </div>
                   <div>
                     <div className="font-bold text-slate-900 text-sm">WhatsApp</div>
-                    <div className="text-xs text-slate-500 mt-0.5">+62 857-7003-7803</div>
+                    <div className="text-xs text-slate-500 mt-0.5">+62 851-1124-7285</div>
                   </div>
                 </a>
 

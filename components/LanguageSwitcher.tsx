@@ -5,9 +5,13 @@ import { useLanguage } from "@/lib/i18n/context";
 
 export interface LanguageSwitcherProps {
   className?: string;
+  isScrolled?: boolean;
 }
 
-export default function LanguageSwitcher({ className = "" }: LanguageSwitcherProps) {
+export default function LanguageSwitcher({
+  className = "",
+  isScrolled = false,
+}: LanguageSwitcherProps) {
   const { language, setLanguage } = useLanguage();
 
   const handleToggle = () => {
@@ -18,7 +22,11 @@ export default function LanguageSwitcher({ className = "" }: LanguageSwitcherPro
     <div
       role="group"
       aria-label="Language Selector"
-      className={`inline-flex items-center justify-center bg-white rounded-full border border-gray-100 shadow-sm px-3.5 sm:px-4 h-[64px] sm:h-[72px] shrink-0 select-none transition-all duration-200 ${className}`}
+      className={`inline-flex items-center justify-center rounded-full border px-3.5 sm:px-4 shrink-0 select-none transition-all duration-300 ${
+        isScrolled
+          ? "h-[64px] sm:h-[72px] md:h-[64px] bg-white/80 md:bg-white/70 backdrop-blur-xl md:backdrop-blur-2xl border-white/80 md:border-white/90 ring-1 ring-[#004CD3]/10 md:ring-[#004CD3]/12 shadow-[0_12px_32px_-8px_rgba(0,60,160,0.16),0_2px_6px_-1px_rgba(0,60,160,0.06)] md:shadow-[0_20px_48px_-10px_rgba(0,60,160,0.26),0_4px_12px_-2px_rgba(0,60,160,0.08)]"
+          : "h-[64px] sm:h-[72px] bg-white/80 backdrop-blur-xl border-white/80 ring-1 ring-[#004CD3]/10 shadow-[0_12px_32px_-8px_rgba(0,60,160,0.16),0_2px_6px_-1px_rgba(0,60,160,0.06)]"
+      } ${className}`}
     >
       {/* Single Toggle Button styled exactly like the original Navbar Contact Us button */}
       <button

@@ -15,9 +15,7 @@ export type ProjectCategory =
   | "Landing Page"
   | "Company Profile"
   | "Web App / SaaS"
-  | "Aplikasi Mobile"
-  | "Sistem Booking"
-  | "E-Commerce";
+  | "Aplikasi Mobile";
 
 interface CategoryNavOption {
   id: ProjectCategory;
@@ -71,24 +69,6 @@ const portfolioCategories: CategoryNavOption[] = [
       </svg>
     ),
   },
-  {
-    id: "Sistem Booking",
-    label: "Sistem Booking",
-    icon: (
-      <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-      </svg>
-    ),
-  },
-  {
-    id: "E-Commerce",
-    label: "E-Commerce",
-    icon: (
-      <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-      </svg>
-    ),
-  },
 ];
 
 // Seluruh master data proyek portofolio (data backend tetap tersimpan)
@@ -122,6 +102,91 @@ const allPortfolioProjects: PortfolioItem[] = [
       "Katalog layanan terstruktur dan elegan",
       "Form konsultasi cepat dan terintegrasi",
       "Optimasi SEO Google & kecepatan muat halaman",
+    ],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    id: "porto-platinum-world",
+    category: "Landing Page",
+    categoryLabel: "Landing Page",
+    title: "Platinum World — Website Wedding Organizer & Dekorasi",
+    description:
+      "Website elegan bernuansa hitam-emas untuk layanan wedding organizer dan dekorasi acara, dilengkapi etalase paket pernikahan, daftar layanan lengkap, dan tombol konsultasi cepat.",
+    extraInfo: "Landing Page / Wedding",
+    image: "/assets/portfolio/platinum-world.jpg",
+    features: [
+      "Tampilan luxury dark-gold dengan floating navigation pill",
+      "Katalog layanan Wedding Organizer, Decoration & All-Event",
+      "Pilihan paket pernikahan lengkap (Intimate, Traditional, Elegant)",
+      "Tombol konsultasi & quick chat langsung terhubung ke tim",
+    ],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    id: "porto-apel-catering",
+    category: "Landing Page",
+    categoryLabel: "Landing Page",
+    title: "Apel Catering — Website Katalog Menu & Paket Acara",
+    description:
+      "Landing page hangat dan bersih untuk bisnis katering acara, menampilkan katalog menu dengan filter paket hemat hingga prasmanan serta bagian testimoni pelanggan.",
+    extraInfo: "Landing Page / F&B",
+    image: "/assets/portfolio/apel-catering.jpg",
+    features: [
+      "Katalog menu & paket katering dengan filter kategori",
+      "Kartu paket harga jelas dengan tombol aksi cepat",
+      "Bagian ulasan & rating kepercayaan pelanggan",
+      "Integrasi pemesanan langsung ke WhatsApp admin",
+    ],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    id: "porto-tantowi-travel",
+    category: "Company Profile",
+    categoryLabel: "Company Profile",
+    title: "Tantowi Travel — Website Profil Layanan Wisata & Armada",
+    description:
+      "Website company profile jasa perjalanan wisata dan transportasi dengan informasi layanan antar-jemput, profil perusahaan, dan etalase spesifikasi armada kendaraan.",
+    extraInfo: "Company Profile / Travel",
+    image: "/assets/portfolio/tantowi-travel.jpg",
+    features: [
+      "Daftar layanan transportasi (bandara, antar-kota, rombongan)",
+      "Etalase armada kendaraan beserta kapasitas penumpang",
+      "Halaman profil perusahaan dan keunggulan layanan",
+      "CTA pemesanan cepat langsung terhubung ke WhatsApp",
+    ],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    id: "porto-tbt-konstruksi",
+    category: "Company Profile",
+    categoryLabel: "Company Profile",
+    title: "Tukang Bangunan Tangerang (TBT) — PT. Kamula Nusa Unggul",
+    description:
+      "Website profil perusahaan jasa bangun dan renovasi rumah profesional dengan galeri dokumentasi pekerjaan terfilter, profil legalitas perusahaan, dan konsultasi proyek.",
+    extraInfo: "Company Profile / Konstruksi",
+    image: "/assets/portfolio/tbt-konstruksi.jpg",
+    features: [
+      "Profil resmi PT. Kamula Nusa Unggul & komitmen kualitas",
+      "Galeri dokumentasi pekerjaan dengan filter kategori proyek",
+      "Rincian bidang usaha, layanan renovasi & konstruksi",
+      "Alur konsultasi estimasi biaya bangun & renovasi",
+    ],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    id: "porto-new-life-dental",
+    category: "Company Profile",
+    categoryLabel: "Company Profile",
+    title: "New Life Dental Care — Website Klinik Gigi Surakarta",
+    description:
+      "Website klinik perawatan gigi modern di Surakarta yang menampilkan daftar layanan medis dengan filter kategori, fasilitas klinik, profil klinik, dan ulasan pasien Google Maps.",
+    extraInfo: "Company Profile / Healthcare",
+    image: "/assets/portfolio/new-life-dental.jpg",
+    features: [
+      "Katalog layanan perawatan gigi interaktif dengan filter kategori",
+      "Galeri fasilitas ruang perawatan & profil klinik terpercaya",
+      "Tampilan ulasan pasien Google Maps dengan rating 5.0",
+      "Tombol reservasi konsultasi klinik yang mudah diakses",
     ],
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   },
@@ -208,38 +273,6 @@ const allPortfolioProjects: PortfolioItem[] = [
       "Riwayat transaksi dan status pesanan terupdate 24 jam",
     ],
     techStack: ["Flutter / React Native", "Node.js", "Payment Gateway API", "PostgreSQL"],
-  },
-  {
-    id: "porto-booking-1",
-    category: "Sistem Booking",
-    categoryLabel: "Sistem Booking",
-    title: "Konsep Sistem Booking & Reservasi Online",
-    description:
-      "Sistem pemesanan jadwal otomatis untuk klinik, salon, studio foto, atau konsultasi dengan sinkronisasi kalender dan reminder otomatis.",
-    extraInfo: "Sistem Booking",
-    features: [
-      "Pemilihan tanggal & slot waktu otomatis",
-      "Notifikasi reminder via WhatsApp & Email",
-      "Manajemen ketersediaan staf & ruangan",
-      "Integrasi payment gateway instan",
-    ],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-  },
-  {
-    id: "porto-ecom-1",
-    category: "E-Commerce",
-    categoryLabel: "E-Commerce",
-    title: "Konsep Toko Online & E-Commerce Store",
-    description:
-      "Website e-commerce modern dengan katalog produk dinamis, kalkulator ongkos kirim otomatis, keranjang belanja cepat, dan checkout tanpa ribet.",
-    extraInfo: "E-Commerce",
-    features: [
-      "Katalog produk dengan varian & filter cepat",
-      "Integrasi ongkir otomatis seluruh Indonesia",
-      "Checkout mudah via WhatsApp atau Payment Gateway",
-      "Dashboard manajemen pesanan & inventaris",
-    ],
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   },
   {
     id: "porto-mob-2",

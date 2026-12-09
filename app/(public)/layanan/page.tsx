@@ -24,7 +24,7 @@ export default function LayananPage() {
     }
   };
 
-  // Icons for 6 Service Categories
+  // Icons for Service Categories
   const serviceIcons: Record<string, React.ReactNode> = {
     "landing-page": (
       <svg className="w-6 h-6 text-[#004CD3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -36,19 +36,6 @@ export default function LayananPage() {
     "company-profile": (
       <svg className="w-6 h-6 text-[#004CD3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-      </svg>
-    ),
-    ecommerce: (
-      <svg className="w-6 h-6 text-[#004CD3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-      </svg>
-    ),
-    "sistem-booking": (
-      <svg className="w-6 h-6 text-[#004CD3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <line x1="16" y1="2" x2="16" y2="6" strokeLinecap="round" />
-        <line x1="8" y1="2" x2="8" y2="6" strokeLinecap="round" />
-        <line x1="3" y1="10" x2="21" y2="10" />
       </svg>
     ),
     saas: (
@@ -79,19 +66,6 @@ export default function LayananPage() {
         <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
       </svg>
     ),
-    ecommerce: (
-      <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-      </svg>
-    ),
-    "sistem-booking": (
-      <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <line x1="16" y1="2" x2="16" y2="6" strokeLinecap="round" />
-        <line x1="8" y1="2" x2="8" y2="6" strokeLinecap="round" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
     saas: (
       <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
         <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -107,7 +81,7 @@ export default function LayananPage() {
     ),
   };
 
-  const serviceTabKeys = ["landing-page", "company-profile", "ecommerce", "sistem-booking", "saas", "custom"];
+  const serviceTabKeys = ["landing-page", "company-profile", "saas", "custom"];
 
   const activeCategoryPlans =
     dict.services.plans[selectedTab] ||
@@ -176,8 +150,8 @@ export default function LayananPage() {
             </p>
           </div>
 
-          {/* 6 Cards Grid (3 Kolom Desktop, 2 Kolom Tablet, 1 Kolom Mobile) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {/* 4 Cards Grid (2 Kolom Tablet & Desktop, 1 Kolom Mobile) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
             {dict.services.cards.map((service) => {
               const isSelected = selectedTab === service.id;
               return (
@@ -263,7 +237,7 @@ export default function LayananPage() {
         {/* CONTAINER DARK THEME UNTUK DETAIL PRICING & FITUR (FULL WIDTH SCREEN DENGAN TEKSTUR GRID + DOTS) */}
         <div
           id="paket-harga-section"
-          className="w-full mt-20 text-white py-16 sm:py-20 lg:py-24 border-y border-slate-800/80 relative"
+          className="w-full mt-14 sm:mt-20 text-white py-12 sm:py-20 lg:py-24 border-y border-slate-800/80 relative"
           style={{
             backgroundColor: "#0d1527",
             backgroundImage: `
@@ -276,9 +250,9 @@ export default function LayananPage() {
         >
           <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
             
-            {/* 1. Category Bar Pills */}
-            <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 scrollbar-none">
-              <div className="inline-flex items-center gap-1.5 p-1.5 bg-[#121c33]/90 rounded-full border border-slate-700/60 shadow-inner">
+            {/* 1. Category Bar Pills (2x2 grid on mobile, single pill bar on sm+) */}
+            <div className="flex items-center justify-center">
+              <div className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 w-full sm:w-auto p-1.5 bg-[#121c33]/90 rounded-2xl sm:rounded-full border border-slate-700/60 shadow-inner">
                 {serviceTabKeys.map((tabId) => {
                   const isActive = selectedTab === tabId;
                   const label = dict.services.tabLabels[tabId] || tabId;
@@ -286,7 +260,7 @@ export default function LayananPage() {
                     <button
                       key={tabId}
                       onClick={() => setSelectedTab(tabId)}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                      className={`flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
                         isActive
                           ? "bg-[#0052cc] text-white shadow-lg shadow-blue-600/40 font-semibold"
                           : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
@@ -295,7 +269,7 @@ export default function LayananPage() {
                       <span className={isActive ? "text-white" : "text-slate-400"}>
                         {serviceTabIcons[tabId]}
                       </span>
-                      <span>{label}</span>
+                      <span className="truncate">{label}</span>
                     </button>
                   );
                 })}
@@ -303,11 +277,11 @@ export default function LayananPage() {
             </div>
 
             {/* 2. Billing Toggle / Sub-tabs */}
-            <div className="flex items-center justify-center gap-2 mt-6 mb-10">
-              <div className="inline-flex items-center bg-[#121c33]/90 p-1.5 rounded-full border border-slate-700/60">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-2 mt-5 sm:mt-6 mb-8 sm:mb-10">
+              <div className="inline-flex items-center bg-[#121c33]/90 p-1 sm:p-1.5 rounded-full border border-slate-700/60 max-w-full">
                 <button
                   onClick={() => setPricingModel("project")}
-                  className={`px-4 sm:px-5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  className={`px-3.5 sm:px-5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     pricingModel === "project"
                       ? "bg-[#0052cc] text-white shadow-md shadow-blue-600/30"
                       : "text-slate-400 hover:text-white"
@@ -317,19 +291,19 @@ export default function LayananPage() {
                 </button>
                 <button
                   onClick={() => setPricingModel("retainer")}
-                  className={`flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     pricingModel === "retainer"
                       ? "bg-[#0052cc] text-white shadow-md shadow-blue-600/30"
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
                   <span>{language === "en" ? "Monthly Retainer" : "Monthly Retainer"}</span>
-                  <span className="bg-blue-900/80 text-blue-300 text-[10px] px-1.5 py-0.5 rounded font-bold">
+                  <span className="bg-blue-900/80 text-blue-300 text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded font-bold">
                     {language === "en" ? "SAVE 20%" : "HEMAT 20%"}
                   </span>
                 </button>
               </div>
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-blue-300 bg-[#121c33]/90 px-3.5 py-1.5 rounded-full border border-slate-700/60">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-blue-300 bg-[#121c33]/90 px-3.5 py-1.5 rounded-full border border-slate-700/60">
                 <svg className="w-3.5 h-3.5 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -338,13 +312,13 @@ export default function LayananPage() {
             </div>
 
             {/* 3. Three Pricing Cards (Dinamis Sesuai Kategori yang Dipilih) */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch">
               
               {/* CARD 1: STARTER / LITE */}
               {(() => {
                 const plan = activeCategoryPlans.starter;
                 return (
-                  <div className="bg-[#111c38]/70 rounded-[28px] border border-slate-800 p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
+                  <div className="bg-[#111c38]/70 rounded-3xl sm:rounded-[28px] border border-slate-800 p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
                     <div>
                       {/* Eyebrow */}
                       <div className="text-[11px] font-semibold text-[#60A5FA] tracking-wider uppercase mb-1.5">
@@ -352,8 +326,8 @@ export default function LayananPage() {
                       </div>
 
                       {/* Title & Duration */}
-                      <div className="flex items-baseline gap-2 mb-3">
-                        <h3 className="text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 mb-3">
+                        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
                         <span className="text-xs text-slate-300 font-normal">
                           {plan.durationBadge}
                         </span>
@@ -373,15 +347,15 @@ export default function LayananPage() {
                       </div>
 
                       {/* Description */}
-                      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed min-h-[44px] mb-5">
+                      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed min-h-0 lg:min-h-[44px] mb-4 sm:mb-5">
                         {plan.description}
                       </p>
 
                       {/* Divider */}
-                      <div className="w-full border-t border-slate-700/60 mb-5" />
+                      <div className="w-full border-t border-slate-700/60 mb-4 sm:mb-5" />
 
                       {/* Features List */}
-                      <ul className="space-y-3 text-xs sm:text-[13px] mb-6">
+                      <ul className="space-y-2.5 sm:space-y-3 text-xs sm:text-[13px] mb-6">
                         {plan.features.map((feat, fIdx) => (
                           <li key={fIdx} className="flex items-start gap-2.5">
                             {feat.included ? (
@@ -405,7 +379,7 @@ export default function LayananPage() {
                         <span>{plan.ctaText}</span>
                         <span>→</span>
                       </Link>
-                      <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                         <span>{plan.footerServer}</span>
                         <span className="text-blue-400 font-semibold">• {plan.footerSla}</span>
                       </div>
@@ -418,14 +392,14 @@ export default function LayananPage() {
               {(() => {
                 const plan = activeCategoryPlans.growth;
                 return (
-                  <div className="bg-[#0f214d] rounded-[28px] border-2 border-[#0062E0] p-6 sm:p-8 flex flex-col justify-between relative shadow-2xl shadow-blue-900/50 scale-[1.02] transform transition-all duration-300 hover:scale-[1.03]">
+                  <div className="mt-3 lg:mt-0 bg-[#0f214d] rounded-3xl sm:rounded-[28px] border-2 border-[#0062E0] p-5 sm:p-7 lg:p-8 flex flex-col justify-between relative shadow-2xl shadow-blue-900/50 lg:scale-[1.02] transform transition-all duration-300 lg:hover:scale-[1.03]">
                     {/* Badge Rekomendasi (Paling Populer) */}
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap z-20">
-                      <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#fbbf24] text-slate-950 font-bold text-[10px] tracking-wider uppercase shadow-md shadow-amber-500/30 border border-amber-200/80">
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap z-20 max-w-[92%]">
+                      <div className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#fbbf24] text-slate-950 font-bold text-[9.5px] sm:text-[10px] tracking-wider uppercase shadow-md shadow-amber-500/30 border border-amber-200/80">
                         <svg className="w-3 h-3 text-slate-950 fill-current shrink-0" viewBox="0 0 24 24">
                           <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                         </svg>
-                        <span>
+                        <span className="truncate">
                           {language === "en" ? "MOST POPULAR & RECOMMENDED" : "PALING POPULER & DIREKOMENDASIKAN"}
                         </span>
                       </div>
@@ -433,13 +407,13 @@ export default function LayananPage() {
 
                     <div>
                       {/* Eyebrow */}
-                      <div className="text-[11px] font-semibold text-[#93C5FD] tracking-wider uppercase mb-1.5 mt-2 sm:mt-0">
+                      <div className="text-[11px] font-semibold text-[#93C5FD] tracking-wider uppercase mb-1.5 mt-2 lg:mt-0">
                         {activeCategoryPlans.categorySubtitle}
                       </div>
 
                       {/* Title & Duration */}
-                      <div className="flex items-baseline gap-2 mb-3">
-                        <h3 className="text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 mb-3">
+                        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
                         <span className="text-xs text-blue-200 font-normal">
                           {plan.durationBadge}
                         </span>
@@ -459,15 +433,15 @@ export default function LayananPage() {
                       </div>
 
                       {/* Description */}
-                      <p className="text-xs sm:text-[13px] text-blue-100 leading-relaxed min-h-[44px] mb-5">
+                      <p className="text-xs sm:text-[13px] text-blue-100 leading-relaxed min-h-0 lg:min-h-[44px] mb-4 sm:mb-5">
                         {plan.description}
                       </p>
 
                       {/* Divider */}
-                      <div className="w-full border-t border-blue-900/60 mb-5" />
+                      <div className="w-full border-t border-blue-900/60 mb-4 sm:mb-5" />
 
                       {/* Features List */}
-                      <ul className="space-y-3 text-xs sm:text-[13px] mb-6">
+                      <ul className="space-y-2.5 sm:space-y-3 text-xs sm:text-[13px] mb-6">
                         {plan.features.map((feat, fIdx) => (
                           <li key={fIdx} className="flex items-start gap-2.5">
                             {feat.included ? (
@@ -493,7 +467,7 @@ export default function LayananPage() {
                           <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                         </svg>
                       </Link>
-                      <div className="mt-3 flex items-center justify-between text-[11px] text-blue-300">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-blue-300">
                         <span>{plan.footerServer}</span>
                         <span className="text-amber-300 font-semibold">• {plan.footerSla}</span>
                       </div>
@@ -506,7 +480,7 @@ export default function LayananPage() {
               {(() => {
                 const plan = activeCategoryPlans.scale;
                 return (
-                  <div className="bg-[#111c38]/70 rounded-[28px] border border-slate-800 p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
+                  <div className="bg-[#111c38]/70 rounded-3xl sm:rounded-[28px] border border-slate-800 p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
                     <div>
                       {/* Eyebrow */}
                       <div className="text-[11px] font-semibold text-[#60A5FA] tracking-wider uppercase mb-1.5">
@@ -514,8 +488,8 @@ export default function LayananPage() {
                       </div>
 
                       {/* Title & Duration */}
-                      <div className="flex items-baseline gap-2 mb-3">
-                        <h3 className="text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 mb-3">
+                        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
                         <span className="text-xs text-slate-300 font-normal">
                           {plan.durationBadge}
                         </span>
@@ -535,15 +509,15 @@ export default function LayananPage() {
                       </div>
 
                       {/* Description */}
-                      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed min-h-[44px] mb-5">
+                      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed min-h-0 lg:min-h-[44px] mb-4 sm:mb-5">
                         {plan.description}
                       </p>
 
                       {/* Divider */}
-                      <div className="w-full border-t border-slate-700/60 mb-5" />
+                      <div className="w-full border-t border-slate-700/60 mb-4 sm:mb-5" />
 
                       {/* Features List */}
-                      <ul className="space-y-3 text-xs sm:text-[13px] mb-6">
+                      <ul className="space-y-2.5 sm:space-y-3 text-xs sm:text-[13px] mb-6">
                         {plan.features.map((feat, fIdx) => (
                           <li key={fIdx} className="flex items-start gap-2.5">
                             {feat.included ? (
@@ -569,7 +543,7 @@ export default function LayananPage() {
                           <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                         </svg>
                       </Link>
-                      <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                         <span>{plan.footerServer}</span>
                         <span className="text-blue-400 font-semibold">• {plan.footerSla}</span>
                       </div>

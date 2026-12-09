@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { useLanguage } from "@/lib/i18n/context";
 
 export default function EmailForm() {
-  const { language, dict } = useLanguage();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
   const [feedbackMessage, setFeedbackMessage] = useState("");
@@ -19,41 +17,27 @@ export default function EmailForm() {
 
     if (!trimmedEmail) {
       setStatus("error");
-      setFeedbackMessage(
-        language === "en"
-          ? "Please enter your email address first."
-          : "Mohon masukkan alamat email Anda terlebih dahulu."
-      );
+      setFeedbackMessage("Mohon masukkan alamat email Anda terlebih dahulu.");
       return;
     }
 
     if (!emailRegex.test(trimmedEmail)) {
       setStatus("error");
-      setFeedbackMessage(
-        language === "en"
-          ? "Invalid email format. Example: name@domain.com"
-          : "Format email tidak valid. Contoh: nama@domain.com"
-      );
+      setFeedbackMessage("Format email tidak valid. Contoh: nama@domain.com");
       return;
     }
 
     // Email is valid
     setStatus("success");
     setFeedbackMessage(
-      language === "en"
-        ? "Opening your email client to contact the Idea.support team..."
-        : "Membuka aplikasi email Anda untuk menghubungi tim Idea.support..."
+      "Membuka aplikasi email Anda untuk menghubungi tim Idea.support..."
     );
 
     // Open mailto link as temporary backend action without falsely claiming server sent
     const mailtoUrl = `mailto:halo@idea.support?subject=${encodeURIComponent(
-      language === "en"
-        ? "Digital Project Collaboration Inquiry — Idea.support"
-        : "Inquiry Kerja Sama Proyek Digital — Idea.support"
+      "Inquiry Kerja Sama Proyek Digital — Idea.support"
     )}&body=${encodeURIComponent(
-      language === "en"
-        ? `Hello Idea.support Team,\n\nI am interested in collaborating with you to build digital products.\n\nMy email: ${trimmedEmail}\n\nThank you.`
-        : `Halo Tim Idea.support,\n\nSaya tertarik untuk bekerja sama membangun produk digital.\n\nEmail saya: ${trimmedEmail}\n\nTerima kasih.`
+      `Halo Tim Idea.support,\n\nSaya tertarik untuk bekerja sama membangun produk digital.\n\nEmail saya: ${trimmedEmail}\n\nTerima kasih.`
     )}`;
 
     window.location.href = mailtoUrl;
@@ -67,7 +51,7 @@ export default function EmailForm() {
         className="w-full bg-white rounded-full p-1.5 sm:p-2 pl-5 sm:pl-6 shadow-[0_4px_20px_rgba(0,98,224,0.08)] border border-[#D0E3F8] flex items-center justify-between transition-all focus-within:ring-2 focus-within:ring-[#0062E0]/40 focus-within:border-[#0062E0]"
       >
         <label htmlFor="email-kerjasama" className="sr-only">
-          {language === "en" ? "Partnership Email" : "Email Kerja Sama"}
+          Email Kerja Sama
         </label>
         <input
           id="email-kerjasama"
@@ -77,7 +61,7 @@ export default function EmailForm() {
             setEmail(e.target.value);
             if (status !== "idle") setStatus("idle");
           }}
-          placeholder={language === "en" ? "Partnership Email" : "Email Kerja Sama"}
+          placeholder="Email Kerja Sama"
           className="w-full bg-transparent text-[#1e293b] placeholder-[#999999] text-sm sm:text-[15px] font-sans focus:outline-none pr-3"
           aria-describedby="email-feedback"
         />
@@ -85,7 +69,7 @@ export default function EmailForm() {
           type="submit"
           className="shrink-0 bg-[#0062E0] text-white rounded-full px-5 sm:px-7 py-2.5 sm:py-3 text-sm sm:text-[14px] font-medium hover:bg-[#004EB3] active:bg-[#003B86] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0062E0] cursor-pointer"
         >
-          {dict.nav.contactUs}
+          Hubungi Kami
         </button>
       </form>
 
@@ -105,9 +89,7 @@ export default function EmailForm() {
 
       {/* Subtext below form */}
       <p className="mt-3.5 text-xs sm:text-[13px] text-[#666666] font-normal text-center">
-        {language === "en"
-          ? "Join over 10+ businesses scaling with our digital solutions"
-          : "Bergabung dengan 10++ Bisnis yang sudah berkembang dengan Kami"}
+        Bergabung dengan 10++ Bisnis yang sudah berkembang dengan Kami
       </p>
     </div>
   );

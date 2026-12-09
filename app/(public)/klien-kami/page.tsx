@@ -3,25 +3,13 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import PageHeader from "@/components/PageHeader";
-import { DompuLogo, LawyerLogo, QuickTopUpLogo, RaevelLogo } from "@/components/ClientLogos";
+import { clientLogoBaseItems } from "@/components/ClientLogos";
 import Footer from "@/components/Footer";
-import { useLanguage } from "@/lib/i18n/context";
 
 export default function KlienKamiPage() {
-  const { dict } = useLanguage();
   const logos = [
-    { id: "dompu-1", component: <DompuLogo /> },
-    { id: "lawyer-1", component: <LawyerLogo /> },
-    { id: "quick-topup-1", component: <QuickTopUpLogo /> },
-    { id: "raevel-1", component: <RaevelLogo /> },
-    { id: "dompu-2", component: <DompuLogo /> },
-    { id: "lawyer-2", component: <LawyerLogo /> },
-    { id: "quick-topup-2", component: <QuickTopUpLogo /> },
-    { id: "raevel-2", component: <RaevelLogo /> },
-    { id: "dompu-3", component: <DompuLogo /> },
-    { id: "lawyer-3", component: <LawyerLogo /> },
-    { id: "quick-topup-3", component: <QuickTopUpLogo /> },
-    { id: "raevel-3", component: <RaevelLogo /> },
+    ...clientLogoBaseItems.map((item) => ({ ...item, id: `${item.key}-1` })),
+    ...clientLogoBaseItems.map((item) => ({ ...item, id: `${item.key}-2` })),
   ];
 
   return (
@@ -33,14 +21,14 @@ export default function KlienKamiPage() {
       <main className="flex-1 pb-16 sm:pb-24">
         {/* Page Header */}
         <PageHeader
-          badgeText={dict.clients.badge}
-          titleBlue={dict.clients.title}
-          subtitle={dict.clients.subtitle}
+          badgeText="Klien Kami"
+          titleBlue="Lebih dari 10 ++ Bisnis Percaya Kami"
+          subtitle="Kami bangga telah dipercaya oleh berbagai bisnis dan institusi dalam merancang serta mengembangkan produk digital berkualitas."
         />
 
         {/* White Horizontal Client Logos Area with Infinite Moving Animation */}
         <section
-          aria-label={dict.clients.ariaListLabel}
+          aria-label="Daftar Logo Klien"
           className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-2"
         >
           <div className="relative w-full bg-white rounded-2xl sm:rounded-3xl border border-[#D0E3F8] shadow-sm py-7 sm:py-10 px-4 sm:px-6 overflow-hidden">
@@ -57,7 +45,7 @@ export default function KlienKamiPage() {
             {/* Marquee Track Container (Moves right to left like homepage) */}
             <div
               className="client-logo-marquee-container relative w-full overflow-hidden py-2.5 sm:py-3"
-              style={{ "--client-logo-speed": "28s" } as React.CSSProperties}
+              style={{ "--client-logo-speed": "42s" } as React.CSSProperties}
             >
               <div className="client-logo-marquee flex items-center opacity-90 transition-opacity hover:opacity-100">
                 {/* Track 1: Original Track */}
@@ -99,10 +87,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                {dict.clients.pillars[0]?.title}
+                Kemitraan Jangka Panjang
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                {dict.clients.pillars[0]?.desc}
+                Kami mendampingi proses mulai dari fase inisiasi hingga pasca peluncuran dengan pemeliharaan teratur.
               </p>
             </div>
 
@@ -113,10 +101,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                {dict.clients.pillars[1]?.title}
+                Solusi Cepat & Terukur
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                {dict.clients.pillars[1]?.desc}
+                Arsitektur kode dan desain yang fleksibel, siap beradaptasi dengan skala bisnis yang berkembang.
               </p>
             </div>
 
@@ -127,10 +115,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                {dict.clients.pillars[2]?.title}
+                Komunikasi Transparan
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                {dict.clients.pillars[2]?.desc}
+                Update berkala dan laporan progres mingguan memastikan target selalu tercapai sesuai kesepakatan.
               </p>
             </div>
           </div>

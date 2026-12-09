@@ -27,12 +27,24 @@ export default function PortfolioPreview({
   // If an actual image path is provided
   if (image) {
     return (
-      <div className="w-full aspect-[16/10] bg-[#EDF5FE] rounded-2xl overflow-hidden relative border border-[#CBDFF5]/60 group-hover:border-[#004CD3]/40 transition-colors">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
+      <div className="w-full bg-gradient-to-b from-[#EDF5FE] via-[#F6FAFF] to-white px-3.5 pt-3 pb-3 sm:px-4 sm:pt-3.5 sm:pb-3.5">
+        {/* Subtle Browser/Window Bar */}
+        <div className="flex items-center justify-between px-1 pb-2.5">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-400/85" />
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/85" />
+          </div>
+          <div className="h-1.5 w-16 rounded-full bg-[#CBDFF5]/80" />
+        </div>
+
+        <div className="w-full aspect-video rounded-xl overflow-hidden bg-white border border-[#D0E3F8]/90 shadow-xs flex items-center justify-center">
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+          />
+        </div>
       </div>
     );
   }
