@@ -17,7 +17,7 @@ export interface ConceptModalProps {
 
 type SheetSnap = "peek" | "medium" | "expanded";
 
-const DRAWER_TRANSITION_MS = 320;
+const TRANSITION_MS = 320;
 const SNAP_VH: Record<SheetSnap, number> = {
   peek: 30,
   medium: 65,
@@ -75,6 +75,7 @@ export default function ConceptModal({
 
   useEffect(() => {
     if (isOpen) {
+      setIsMobile(window.matchMedia("(max-width: 767px)").matches);
       setSnap("medium");
       setDragHeightPx(null);
       setIsActivelyDragging(false);
@@ -88,7 +89,7 @@ export default function ConceptModal({
       const timer = setTimeout(() => {
         setShouldRender(false);
         setDragHeightPx(null);
-      }, DRAWER_TRANSITION_MS);
+      }, TRANSITION_MS);
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
@@ -158,11 +159,10 @@ export default function ConceptModal({
 
     const deltaY = clientY - startY;
     const elapsed = Math.max(1, performance.now() - startTime);
-    const velocityY = deltaY / elapsed; // > 0 down, < 0 up
+    const velocityY = deltaY / elapsed;
     const finalHeight = Math.max(0, Math.min(window.innerHeight * 0.95, startHeight - deltaY));
     const finalPct = (finalHeight / window.innerHeight) * 100;
 
-    // Fast or clear swipe up
     if (velocityY < -0.35 || deltaY < -55) {
       setDragHeightPx(null);
       if (snap === "peek") {
@@ -173,7 +173,6 @@ export default function ConceptModal({
       return;
     }
 
-    // Fast or clear swipe down
     if (velocityY > 0.35 || deltaY > 55) {
       if (snap === "expanded") {
         setDragHeightPx(null);
@@ -193,7 +192,6 @@ export default function ConceptModal({
       return;
     }
 
-    // Gentle drag: snap to nearest point or close if dragged very low
     if (finalPct < 18) {
       setDragHeightPx(finalHeight);
       onClose();
@@ -231,7 +229,6 @@ export default function ConceptModal({
 
       {/* Framed Preview Stage */}
       <div className="rounded-2xl border border-[#D0E3F8] bg-gradient-to-br from-[#EDF5FE] via-[#F7FAFF] to-[#E2EEFD] p-3 sm:p-4 shadow-inner">
-        {/* Subtle Browser/Window Bar */}
         <div className="flex items-center justify-between px-2 pb-2.5">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
@@ -458,7 +455,7 @@ export default function ConceptModal({
     );
   }
 
-  // Desktop (>= 768px): Existing Right Slide-Over Drawer
+  // Desktop & Tablet (>= 768px): Right Slide-Over Drawer
   return (
     <div
       role="dialog"

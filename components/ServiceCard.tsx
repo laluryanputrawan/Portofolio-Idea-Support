@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { MotionCard } from "./CardsReveal";
 
 export interface ServiceItem {
   id: string;
@@ -18,7 +19,12 @@ export interface ServiceCardProps {
 
 export default function ServiceCard({ service, onContact }: ServiceCardProps) {
   return (
-    <div className="bg-white rounded-2xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:shadow-md hover:border-[#004CD3]/40 transition-all duration-200 flex flex-col justify-between h-full">
+    <MotionCard
+      standalone
+      hoverY={-5}
+      hoverScale={1.01}
+      className="bg-white rounded-2xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:shadow-md hover:border-[#004CD3]/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between h-full"
+    >
       <div>
         {/* Top Header Row: Globe Icon on Left & Category Badge on Right */}
         <div className="flex items-center justify-between mb-4">
@@ -66,6 +72,6 @@ export default function ServiceCard({ service, onContact }: ServiceCardProps) {
           Hubungi Kami
         </button>
       </div>
-    </div>
+    </MotionCard>
   );
 }

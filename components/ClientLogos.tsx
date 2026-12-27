@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLanguage } from "@/lib/i18n/context";
+import ScrollReveal from "./ScrollReveal";
 
 export function DompuLogo({ className = "" }: { className?: string }) {
   return (
@@ -194,11 +195,16 @@ export default function ClientLogos({
   ];
 
   return (
-    <section
-      id="klien"
-      aria-label="Logo Klien Idea.support"
-      className={`w-full py-4 sm:py-6 overflow-hidden ${className}`}
+    <ScrollReveal
+      distance={20}
+      delay={0.08}
+      className={`w-full ${className}`}
     >
+      <section
+        id="klien"
+        aria-label="Logo Klien Idea.support"
+        className="w-full py-4 sm:py-6 overflow-hidden"
+      >
       <div className="flex items-center gap-0">
 
         {/* Label DIPERCAYA OLEH */}
@@ -252,6 +258,7 @@ export default function ClientLogos({
           </div>
         </div>
       </div>
-    </section>
+      </section>
+    </ScrollReveal>
   );
 }

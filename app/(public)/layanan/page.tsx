@@ -5,6 +5,9 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/lib/i18n/context";
+import WordReveal from "@/components/WordReveal";
+import ScrollReveal from "@/components/ScrollReveal";
+import { CardsReveal, MotionCard } from "@/components/CardsReveal";
 
 export default function LayananPage() {
   const { language, dict } = useLanguage();
@@ -142,23 +145,29 @@ export default function LayananPage() {
               </span>
               <span className="text-[#38BDF8] font-bold text-lg sm:text-xl leading-none">]</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+            <WordReveal
+              as="h2"
+              className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
+            >
               {dict.services.heroTitle}
-            </h2>
+            </WordReveal>
             <p className="mt-3.5 text-slate-600 text-sm sm:text-base leading-relaxed">
               {dict.services.heroSubtitle}
             </p>
           </div>
 
           {/* 4 Cards Grid (2 Kolom Tablet & Desktop, 1 Kolom Mobile) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+          <CardsReveal className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7" staggerDelay={0.09}>
             {dict.services.cards.map((service) => {
               const isSelected = selectedTab === service.id;
               return (
-                <div
+                <MotionCard
                   key={service.id}
+                  hoverY={-8}
+                  hoverScale={1.015}
+                  tapScale={0.985}
                   onClick={() => handleSelectService(service.id)}
-                  className={`group relative overflow-hidden bg-white rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2.5 hover:shadow-2xl hover:shadow-blue-600/15 cursor-pointer ${
+                  className={`group relative overflow-hidden bg-white rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition-[border-color,box-shadow] duration-300 hover:shadow-2xl hover:shadow-blue-600/15 cursor-pointer ${
                     isSelected
                       ? "border-[#004CD3] shadow-lg ring-2 ring-[#004CD3]/25"
                       : "border-[#D0E3F8]/90 hover:border-[#004CD3]/70 shadow-xs"
@@ -228,10 +237,10 @@ export default function LayananPage() {
                       <span className="text-xs leading-none group-hover:translate-x-0.5 transition-transform duration-200">→</span>
                     </div>
                   </div>
-                </div>
+                </MotionCard>
               );
             })}
-          </div>
+          </CardsReveal>
         </section>
 
         {/* CONTAINER DARK THEME UNTUK DETAIL PRICING & FITUR (FULL WIDTH SCREEN DENGAN TEKSTUR GRID + DOTS) */}
@@ -251,7 +260,7 @@ export default function LayananPage() {
           <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
             
             {/* 1. Category Bar Pills (2x2 grid on mobile, single pill bar on sm+) */}
-            <div className="flex items-center justify-center">
+            <ScrollReveal distance={16} className="flex items-center justify-center">
               <div className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 w-full sm:w-auto p-1.5 bg-[#121c33]/90 rounded-2xl sm:rounded-full border border-slate-700/60 shadow-inner">
                 {serviceTabKeys.map((tabId) => {
                   const isActive = selectedTab === tabId;
@@ -274,10 +283,10 @@ export default function LayananPage() {
                   );
                 })}
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* 2. Billing Toggle / Sub-tabs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-2 mt-5 sm:mt-6 mb-8 sm:mb-10">
+            <ScrollReveal delay={0.08} distance={14} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-2 mt-5 sm:mt-6 mb-8 sm:mb-10">
               <div className="inline-flex items-center bg-[#121c33]/90 p-1 sm:p-1.5 rounded-full border border-slate-700/60 max-w-full">
                 <button
                   onClick={() => setPricingModel("project")}
@@ -309,16 +318,24 @@ export default function LayananPage() {
                 </svg>
                 {language === "en" ? "Quarterly Promo" : "Promo Kuartal Ini"}
               </span>
-            </div>
+            </ScrollReveal>
 
             {/* 3. Three Pricing Cards (Dinamis Sesuai Kategori yang Dipilih) */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch">
+            <CardsReveal
+              key={`${selectedTab}-${pricingModel}`}
+              staggerDelay={0.08}
+              className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch"
+            >
               
               {/* CARD 1: STARTER / LITE */}
               {(() => {
                 const plan = activeCategoryPlans.starter;
                 return (
-                  <div className="bg-[#111c38]/70 rounded-3xl sm:rounded-[28px] border border-slate-800 p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
+                  <MotionCard
+                    hoverY={-6}
+                    hoverScale={1.015}
+                    className="bg-[#111c38]/70 rounded-3xl sm:rounded-[28px] border border-slate-800 p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-slate-700 hover:shadow-xl hover:shadow-blue-950/50 transition-[border-color,box-shadow] duration-300"
+                  >
                     <div>
                       {/* Eyebrow */}
                       <div className="text-[11px] font-semibold text-[#60A5FA] tracking-wider uppercase mb-1.5">
@@ -384,7 +401,7 @@ export default function LayananPage() {
                         <span className="text-blue-400 font-semibold">• {plan.footerSla}</span>
                       </div>
                     </div>
-                  </div>
+                  </MotionCard>
                 );
               })()}
 
@@ -392,7 +409,11 @@ export default function LayananPage() {
               {(() => {
                 const plan = activeCategoryPlans.growth;
                 return (
-                  <div className="mt-3 lg:mt-0 bg-[#0f214d] rounded-3xl sm:rounded-[28px] border-2 border-[#0062E0] p-5 sm:p-7 lg:p-8 flex flex-col justify-between relative shadow-2xl shadow-blue-900/50 lg:scale-[1.02] transform transition-all duration-300 lg:hover:scale-[1.03]">
+                  <MotionCard
+                    hoverY={-8}
+                    hoverScale={1.03}
+                    className="mt-3 lg:mt-0 bg-[#0f214d] rounded-3xl sm:rounded-[28px] border-2 border-[#0062E0] p-5 sm:p-7 lg:p-8 flex flex-col justify-between relative shadow-2xl shadow-blue-900/50 hover:shadow-blue-600/30 transition-shadow duration-300"
+                  >
                     {/* Badge Rekomendasi (Paling Populer) */}
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap z-20 max-w-[92%]">
                       <div className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#fbbf24] text-slate-950 font-bold text-[9.5px] sm:text-[10px] tracking-wider uppercase shadow-md shadow-amber-500/30 border border-amber-200/80">
@@ -472,7 +493,7 @@ export default function LayananPage() {
                         <span className="text-amber-300 font-semibold">• {plan.footerSla}</span>
                       </div>
                     </div>
-                  </div>
+                  </MotionCard>
                 );
               })()}
 
@@ -480,7 +501,11 @@ export default function LayananPage() {
               {(() => {
                 const plan = activeCategoryPlans.scale;
                 return (
-                  <div className="bg-[#111c38]/70 rounded-3xl sm:rounded-[28px] border border-slate-800 p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
+                  <MotionCard
+                    hoverY={-6}
+                    hoverScale={1.015}
+                    className="bg-[#111c38]/70 rounded-3xl sm:rounded-[28px] border border-slate-800 p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-slate-700 hover:shadow-xl hover:shadow-blue-950/50 transition-[border-color,box-shadow] duration-300"
+                  >
                     <div>
                       {/* Eyebrow */}
                       <div className="text-[11px] font-semibold text-[#60A5FA] tracking-wider uppercase mb-1.5">
@@ -548,11 +573,11 @@ export default function LayananPage() {
                         <span className="text-blue-400 font-semibold">• {plan.footerSla}</span>
                       </div>
                     </div>
-                  </div>
+                  </MotionCard>
                 );
               })()}
 
-            </div>
+            </CardsReveal>
 
             {/* 4. Section: Semua Paket Sudah Termasuk Standar Industri */}
             <div className="mt-20 text-center">
@@ -561,15 +586,19 @@ export default function LayananPage() {
                   ? "TRUSTED BY 120+ STARTUPS, BRANDS & AGENCIES"
                   : "DIPERCAYA 120+ STARTUP, BRAND FMCG, DAN AGENSI DIGITAL"}
               </p>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-10">
+              <WordReveal as="h3" className="text-2xl sm:text-3xl font-bold text-white mb-10">
                 {language === "en"
                   ? "All Packages Include idea.support Industry Standards"
                   : "Semua Paket Sudah Termasuk Standar Industri idea.support"}
-              </h3>
+              </WordReveal>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-left">
+              <CardsReveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-left" staggerDelay={0.07}>
                 {/* Feature 1 */}
-                <div className="bg-slate-900/60 border border-slate-800/80 p-5 rounded-2xl">
+                <MotionCard
+                  hoverY={-5}
+                  hoverScale={1.015}
+                  className="bg-slate-900/60 border border-slate-800/80 hover:border-blue-500/40 p-5 rounded-2xl transition-colors duration-200"
+                >
                   <div className="w-10 h-10 rounded-xl bg-blue-900/40 text-blue-400 flex items-center justify-center mb-3">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
@@ -577,10 +606,14 @@ export default function LayananPage() {
                   </div>
                   <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[0].title}</h4>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[0].desc}</p>
-                </div>
+                </MotionCard>
 
                 {/* Feature 2 */}
-                <div className="bg-slate-900/60 border border-slate-800/80 p-5 rounded-2xl">
+                <MotionCard
+                  hoverY={-5}
+                  hoverScale={1.015}
+                  className="bg-slate-900/60 border border-slate-800/80 hover:border-blue-500/40 p-5 rounded-2xl transition-colors duration-200"
+                >
                   <div className="w-10 h-10 rounded-xl bg-blue-900/40 text-blue-400 flex items-center justify-center mb-3">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -588,10 +621,14 @@ export default function LayananPage() {
                   </div>
                   <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[1].title}</h4>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[1].desc}</p>
-                </div>
+                </MotionCard>
 
                 {/* Feature 3 */}
-                <div className="bg-slate-900/60 border border-slate-800/80 p-5 rounded-2xl">
+                <MotionCard
+                  hoverY={-5}
+                  hoverScale={1.015}
+                  className="bg-slate-900/60 border border-slate-800/80 hover:border-blue-500/40 p-5 rounded-2xl transition-colors duration-200"
+                >
                   <div className="w-10 h-10 rounded-xl bg-blue-900/40 text-blue-400 flex items-center justify-center mb-3">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4 4 4 0 014-4 4 4 0 014 4 4 4 0 01-4 4zm0 0l13-13a2.828 2.828 0 00-4-4L3 17" />
@@ -599,10 +636,14 @@ export default function LayananPage() {
                   </div>
                   <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[2].title}</h4>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[2].desc}</p>
-                </div>
+                </MotionCard>
 
                 {/* Feature 4 */}
-                <div className="bg-slate-900/60 border border-slate-800/80 p-5 rounded-2xl">
+                <MotionCard
+                  hoverY={-5}
+                  hoverScale={1.015}
+                  className="bg-slate-900/60 border border-slate-800/80 hover:border-blue-500/40 p-5 rounded-2xl transition-colors duration-200"
+                >
                   <div className="w-10 h-10 rounded-xl bg-blue-900/40 text-blue-400 flex items-center justify-center mb-3">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
@@ -610,8 +651,8 @@ export default function LayananPage() {
                   </div>
                   <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[3].title}</h4>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[3].desc}</p>
-                </div>
-              </div>
+                </MotionCard>
+              </CardsReveal>
             </div>
 
             {/* 5. Pertanyaan Umum (FAQ) */}
@@ -624,9 +665,9 @@ export default function LayananPage() {
                   </span>
                   <span className="text-[#38BDF8] font-bold text-sm leading-none">]</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
+                <WordReveal as="h3" className="text-xl sm:text-2xl font-bold text-white">
                   {dict.services.faq.title}
-                </h3>
+                </WordReveal>
                 {dict.services.faq.subtitle && (
                   <p className="text-xs sm:text-sm text-slate-400 mt-1.5">
                     {dict.services.faq.subtitle}
@@ -634,11 +675,13 @@ export default function LayananPage() {
                 )}
               </div>
 
-              <div className="space-y-3">
+              <CardsReveal className="space-y-3" staggerDelay={0.06}>
                 {dict.services.faq.items.map((faq, idx) => (
-                  <div
+                  <MotionCard
                     key={idx}
-                    className="bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden transition-colors"
+                    hoverY={-2}
+                    hoverScale={1}
+                    className="bg-slate-900/70 border border-slate-800 hover:border-slate-700 rounded-xl overflow-hidden transition-colors"
                   >
                     <button
                       onClick={() => toggleFaq(idx)}
@@ -654,13 +697,13 @@ export default function LayananPage() {
                         {faq.a}
                       </div>
                     )}
-                  </div>
+                  </MotionCard>
                 ))}
-              </div>
+              </CardsReveal>
             </div>
 
             {/* 6. Banner Bawah: Butuh Spesifikasi Khusus di Luar Paket Ini? */}
-            <div className="mt-16 bg-gradient-to-r from-blue-950 via-[#004CD3]/30 to-blue-950 border border-blue-600/40 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <ScrollReveal distance={22} className="mt-16 bg-gradient-to-r from-blue-950 via-[#004CD3]/30 to-blue-950 border border-blue-600/40 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="text-left">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300">
                   {language === "en" ? "CUSTOM & ENTERPRISE" : "KUSTOM & SKALA BESAR"}
@@ -689,7 +732,7 @@ export default function LayananPage() {
                   {dict.services.ctaBanner.btnPortfolio}
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>

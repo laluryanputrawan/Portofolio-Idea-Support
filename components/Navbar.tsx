@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import IdeaSupportLogo from "./IdeaSupportLogo";
 import ContactModal from "./ContactModal";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -17,8 +18,13 @@ export default function Navbar({ activePage }: NavbarProps) {
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const pathname = usePathname();
   const { dict } = useLanguage();
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -282,50 +288,68 @@ export default function Navbar({ activePage }: NavbarProps) {
       <div className="md:hidden h-[calc(4.5rem+env(safe-area-inset-top))] shrink-0" aria-hidden="true" />
       <div className="hidden md:block h-[92px] shrink-0" aria-hidden="true" />
 
-      {/* Mobile Bottom Navigation Bar (< 768px) */}
+      {/* Mobile Bottom Navigation Bar (< 768px): icon-only, label appears beside icon when clicked/active */}
       <nav
         aria-label="Navigasi Mobile"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 w-full bg-[#0B1221]/92 backdrop-blur-2xl border-t border-white/12 shadow-[0_-10px_35px_rgba(0,0,0,0.35)] pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 w-full bg-gradient-to-r from-[#07142B]/95 via-[#0C2148]/95 to-[#07142B]/95 backdrop-blur-2xl border-t border-[#60A5FA]/25 shadow-[0_-12px_36px_-8px_rgba(0,76,211,0.38)] pb-[env(safe-area-inset-bottom)]"
       >
-        <ul className="w-full grid grid-cols-5 items-stretch px-2 sm:px-4">
-          {navItems.map((item) => {
-            const isActive = getIsActive(item);
-            return (
-              <li key={item.key} className="min-w-0">
-                <Link
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className="group relative flex flex-col items-center justify-center gap-1 pt-2.5 pb-2 px-1 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-xl"
-                >
-                  <span
-                    className={`absolute top-0 left-1/2 -translate-x-1/2 h-[2.5px] rounded-b-full bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] shadow-[0_2px_10px_rgba(59,130,246,0.8)] transition-all duration-200 ${
-                      isActive ? "w-8 opacity-100" : "w-0 opacity-0"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`w-11 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
-                      isActive
-                        ? "bg-[#0062E0]/20 text-[#60A5FA] scale-105"
-                        : "text-slate-400 group-hover:text-slate-200"
-                    }`}
+        <LayoutGroup id="mobile-bottom-nav">
+          <ul className="w-full max-w-md mx-auto flex items-center justify-around gap-1 px-2.5 sm:px-4 py-2">
+            {navItems.map((item) => {
+              const isActive = pendingHref ? pendingHref === item.href : getIsActive(item);
+              return (
+                <li key={item.key} className="shrink-0">
+                  <Link
+                    href={item.href}
+                    onClick={() => {
+                      if (!isActive) setPendingHref(item.href);
+                    }}
+                    aria-label={item.label}
+                    aria-current={isActive ? "page" : undefined}
+                    className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-full"
                   >
-                    {renderMobileIcon(item.key, isActive)}
-                  </span>
-                  <span
-                    className={`text-[10.5px] leading-tight tracking-tight truncate max-w-full transition-colors duration-200 ${
-                      isActive
-                        ? "text-[#60A5FA] font-semibold"
-                        : "text-slate-400 group-hover:text-slate-200 font-medium"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                    <motion.div
+                      layout
+                      whileTap={{ scale: 0.92 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className={`relative flex items-center justify-center rounded-full transition-colors duration-200 ${
+                        isActive
+                          ? "px-3.5 py-2 gap-1.5 text-white"
+                          : "w-11 h-10 text-[#94B3D8] hover:text-white hover:bg-white/8"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="mobile-bottom-nav-pill"
+                          transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0052D4] via-[#0070F3] to-[#25A4FF] ring-1 ring-white/25 shadow-[0_6px_22px_-3px_rgba(37,164,255,0.68)]"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10 shrink-0">
+                        {renderMobileIcon(item.key, isActive)}
+                      </span>
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.span
+                            key="label"
+                            initial={{ opacity: 0, width: 0, x: -4 }}
+                            animate={{ opacity: 1, width: "auto", x: 0 }}
+                            exit={{ opacity: 0, width: 0, x: -4 }}
+                            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                            className="relative z-10 overflow-hidden whitespace-nowrap text-xs font-semibold tracking-tight leading-none"
+                          >
+                            {item.label}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </motion.div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </LayoutGroup>
       </nav>
 
       {/* Popup Modal Konsultasi Gratis */}

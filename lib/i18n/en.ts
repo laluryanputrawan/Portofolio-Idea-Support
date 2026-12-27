@@ -14,7 +14,7 @@ export const enTranslations: Translations = {
     heroTitle2: "Exceptional Digital Products",
     heroTitle3: "Web & Mobile Applications",
     heroSubtitle:
-      "We craft custom websites, mobile applications, and digital solutions for growing businesses and institutions. Transparent from brief to launch, delivered clean and ready to scale.",
+      "We craft custom websites, mobile applications, and digital solutions for growing businesses. Transparent from brief to launch, delivered clean and ready to scale.",
     heroCta: "Free Consultation",
     trustedBy: "TRUSTED BY",
   },

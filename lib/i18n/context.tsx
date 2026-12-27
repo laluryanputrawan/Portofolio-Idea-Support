@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import { MotionConfig } from "motion/react";
 import { Language, Translations } from "./types";
 import { idTranslations } from "./id";
 import { enTranslations } from "./en";
@@ -71,9 +72,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, dict, t }}>
-      {children}
-    </LanguageContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <LanguageContext.Provider value={{ language, setLanguage, dict, t }}>
+        {children}
+      </LanguageContext.Provider>
+    </MotionConfig>
   );
 }
 

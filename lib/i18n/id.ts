@@ -14,7 +14,7 @@ export const idTranslations: Translations = {
     heroTitle2: "Produk Digital Dengan",
     heroTitle3: "Web dan Aplikasi Mobile",
     heroSubtitle:
-      "Kami adalah tim yang mengerjakan pembuatan web, aplikasi mobile, dan produk digital untuk bisnis dan sekolah. Prosesnya jelas dari brief sampai rilis, dengan hasil yang rapi dan siap dipakai.",
+      "Kami adalah tim yang mengerjakan pembuatan web, aplikasi mobile, dan produk digital untuk bisnis. Prosesnya jelas dari brief sampai rilis, dengan hasil yang rapi dan siap dipakai.",
     heroCta: "Konsultasi Gratis",
     trustedBy: "DIPERCAYA OLEH",
   },

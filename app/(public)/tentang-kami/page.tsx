@@ -6,6 +6,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ClientLogos from "@/components/ClientLogos";
 import { useLanguage } from "@/lib/i18n/context";
+import WordReveal from "@/components/WordReveal";
+import ScrollReveal from "@/components/ScrollReveal";
+import { CardsReveal, MotionCard } from "@/components/CardsReveal";
 
 // Data Anggota Tim Inti
 const teamMembers = [
@@ -85,18 +88,24 @@ export default function TentangKamiPage() {
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-900 leading-[1.18]">
+            <WordReveal
+              as="h1"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-900 leading-[1.18]"
+            >
               {dict.about.heroTitle1}{" "}
               <span className="text-[#004CD3]">{dict.about.heroTitle2}</span>
-            </h1>
+            </WordReveal>
 
             {/* Subtitle */}
-            <p className="mt-4 sm:mt-5 text-slate-600 text-sm sm:text-base md:text-[17px] max-w-2xl mx-auto leading-relaxed">
-              {dict.about.heroSubtitle}
-            </p>
+            <ScrollReveal delay={0.12} distance={16}>
+              <p className="mt-4 sm:mt-5 text-slate-600 text-sm sm:text-base md:text-[17px] max-w-2xl mx-auto leading-relaxed">
+                {dict.about.heroSubtitle}
+              </p>
+            </ScrollReveal>
 
             {/* Team Avatar Pill Badge */}
-            <div className="mt-8 sm:mt-10 inline-flex items-center gap-3 bg-white px-4 sm:px-5 py-2.5 rounded-full border border-[#D0E3F8] shadow-xs hover:border-[#004CD3]/40 hover:shadow-md transition-all">
+            <ScrollReveal delay={0.2} distance={16}>
+              <div className="mt-8 sm:mt-10 inline-flex items-center gap-3 bg-white px-4 sm:px-5 py-2.5 rounded-full border border-[#D0E3F8] shadow-xs hover:border-[#004CD3]/40 hover:shadow-md transition-all">
               <div className="flex -space-x-2 overflow-hidden">
                 {teamMembers.map((member, idx) => (
                   member.image ? (
@@ -121,7 +130,8 @@ export default function TentangKamiPage() {
                 <span className="text-slate-300 mx-1.5 font-normal">·</span>
                 <span className="text-slate-500">{dict.about.teamPillSub}</span>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
           </section>
 
           {/* ══════════════════════════════════════════════════════════
@@ -141,31 +151,42 @@ export default function TentangKamiPage() {
                 <span className="text-[#38BDF8] font-bold text-base leading-none">]</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+              <WordReveal
+                as="h2"
+                className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
+              >
                 {dict.about.storyTitle}
-              </h2>
+              </WordReveal>
 
-              <div className="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4 font-normal">
+              <ScrollReveal delay={0.1} distance={18} className="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4 font-normal">
                 <p>{dict.about.storyP1}</p>
                 <p>{dict.about.storyP2}</p>
                 <p>{dict.about.storyP3}</p>
-              </div>
+              </ScrollReveal>
             </div>
 
             {/* Kolom Kanan: 3 Statistik Card Vertikal (~5 cols) */}
-            <div className="lg:col-span-5 space-y-4">
+            <CardsReveal className="lg:col-span-5 space-y-4" staggerDelay={0.09}>
               {/* Card 1: Tahun Berdiri */}
-              <div className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:border-[#004CD3]/60 hover:shadow-md transition-all group">
+              <MotionCard
+                hoverY={-5}
+                hoverScale={1.015}
+                className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:border-[#004CD3]/60 hover:shadow-md transition-[border-color,box-shadow] duration-300 group"
+              >
                 <div className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight group-hover:text-[#004CD3] transition-colors">
                   {dict.about.stats.yearFounded}
                 </div>
                 <div className="text-xs sm:text-[13px] font-bold text-slate-500 uppercase tracking-wider mt-1.5">
                   {dict.about.stats.yearFoundedLabel}
                 </div>
-              </div>
+              </MotionCard>
 
               {/* Card 2: Website Dikerjakan */}
-              <div className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:border-[#004CD3]/60 hover:shadow-md transition-all group">
+              <MotionCard
+                hoverY={-5}
+                hoverScale={1.015}
+                className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:border-[#004CD3]/60 hover:shadow-md transition-[border-color,box-shadow] duration-300 group"
+              >
                 <div className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight flex items-baseline gap-1">
                   <span className="group-hover:text-[#004CD3] transition-colors">
                     {dict.about.stats.websitesDone.replace("+", "")}
@@ -175,10 +196,14 @@ export default function TentangKamiPage() {
                 <div className="text-xs sm:text-[13px] font-bold text-slate-500 uppercase tracking-wider mt-1.5">
                   {dict.about.stats.websitesDoneLabel}
                 </div>
-              </div>
+              </MotionCard>
 
               {/* Card 3: Garansi Revisi */}
-              <div className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:border-[#004CD3]/60 hover:shadow-md transition-all group">
+              <MotionCard
+                hoverY={-5}
+                hoverScale={1.015}
+                className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 shadow-xs hover:border-[#004CD3]/60 hover:shadow-md transition-[border-color,box-shadow] duration-300 group"
+              >
                 <div className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight flex items-baseline gap-1">
                   <span className="group-hover:text-[#004CD3] transition-colors">
                     {dict.about.stats.guarantee.replace("%", "")}
@@ -188,8 +213,8 @@ export default function TentangKamiPage() {
                 <div className="text-xs sm:text-[13px] font-bold text-slate-500 uppercase tracking-wider mt-1.5">
                   {dict.about.stats.guaranteeLabel}
                 </div>
-              </div>
-            </div>
+              </MotionCard>
+            </CardsReveal>
           </section>
         </div>
 
@@ -213,25 +238,30 @@ export default function TentangKamiPage() {
                 </span>
                 <span className="text-[#38BDF8] font-bold text-lg leading-none">]</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+              <WordReveal
+                as="h2"
+                className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
+              >
                 {dict.about.teamTitle}
-              </h2>
+              </WordReveal>
               <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
                 {dict.about.teamSubtitle}
               </p>
             </div>
 
             {/* 4 Column Grid pada Desktop */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 max-w-5xl mx-auto">
+            <CardsReveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 max-w-5xl mx-auto" staggerDelay={0.08}>
               {teamMembers.map((member, idx) => {
                 const localizedRole = dict.about.teamRoles[member.name] || member.roleDefault;
                 return (
-                  <div
+                  <MotionCard
                     key={idx}
-                    className="group flex flex-col items-center text-center transition-all duration-300"
+                    hoverY={-8}
+                    hoverScale={1.02}
+                    className="group flex flex-col items-center text-center"
                   >
                     {/* Arched Capsule Container - Stadium Pill rounded-full */}
-                    <div className={`w-full aspect-[1/2.2] max-h-[420px] rounded-full bg-gradient-to-b ${member.accentGradient} flex flex-col justify-between items-center shadow-md shadow-blue-900/15 group-hover:-translate-y-2 group-hover:shadow-xl group-hover:shadow-blue-600/25 transition-all duration-300 relative overflow-hidden`}>
+                    <div className={`w-full aspect-[1/2.2] max-h-[420px] rounded-full bg-gradient-to-b ${member.accentGradient} flex flex-col justify-between items-center shadow-md shadow-blue-900/15 group-hover:shadow-xl group-hover:shadow-blue-600/25 transition-shadow duration-300 relative overflow-hidden`}>
                       
                       {/* Top Text inside Capsule (Name & Role) */}
                       <div className="pt-6 sm:pt-7 text-center z-20 w-full px-3">
@@ -279,10 +309,10 @@ export default function TentangKamiPage() {
                         {localizedRole}
                       </p>
                     </div>
-                  </div>
+                  </MotionCard>
                 );
               })}
-            </div>
+            </CardsReveal>
           </section>
 
           {/* ══════════════════════════════════════════════════════════
@@ -297,9 +327,12 @@ export default function TentangKamiPage() {
                 </span>
                 <span className="text-[#38BDF8] font-bold text-lg leading-none">]</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+              <WordReveal
+                as="h2"
+                className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
+              >
                 {dict.about.principlesTitle}
-              </h2>
+              </WordReveal>
               {dict.about.principlesSubtitle && (
                 <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
                   {dict.about.principlesSubtitle}
@@ -308,11 +341,13 @@ export default function TentangKamiPage() {
             </div>
 
             {/* 4 Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <CardsReveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.08}>
               {dict.about.principles.map((item, idx) => (
-                <div
+                <MotionCard
                   key={idx}
-                  className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-600/10 hover:border-[#004CD3]/60 transition-all duration-300 group"
+                  hoverY={-8}
+                  hoverScale={1.015}
+                  className="bg-white rounded-3xl border border-[#D0E3F8] p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-blue-600/10 hover:border-[#004CD3]/60 transition-[border-color,box-shadow] duration-300 group"
                 >
                   <div>
                     {/* Icon Box */}
@@ -332,9 +367,9 @@ export default function TentangKamiPage() {
                       {item.desc}
                     </p>
                   </div>
-                </div>
+                </MotionCard>
               ))}
-            </div>
+            </CardsReveal>
           </section>
 
           {/* ══════════════════════════════════════════════════════════
@@ -349,9 +384,12 @@ export default function TentangKamiPage() {
                 </span>
                 <span className="text-[#38BDF8] font-bold text-lg leading-none">]</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+              <WordReveal
+                as="h2"
+                className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
+              >
                 {dict.about.processTitle}
-              </h2>
+              </WordReveal>
             </div>
 
             {/* Desktop View: Horizontal Timeline dengan Posisi Teks Selang-Seling (Atas / Bawah) */}
@@ -359,11 +397,11 @@ export default function TentangKamiPage() {
               {/* Horizontal Connecting Center Line */}
               <div className="absolute top-1/2 left-8 right-8 -translate-y-1/2 h-1 bg-[#CBDFF5]" aria-hidden="true" />
 
-              <div className="grid grid-cols-6 gap-3 lg:gap-4 relative z-10">
+              <CardsReveal className="grid grid-cols-6 gap-3 lg:gap-4 relative z-10" staggerDelay={0.08}>
                 {dict.about.processSteps.map((item, idx) => {
                   const isTop = workflowStepPositions[idx] === "top";
                   return (
-                    <div key={idx} className="flex flex-col items-center justify-center min-h-[340px]">
+                    <MotionCard key={idx} hoverY={-4} hoverScale={1.01} className="flex flex-col items-center justify-center min-h-[340px]">
                       {/* Top Content Slot */}
                       <div className="h-[140px] flex flex-col justify-end text-center px-1">
                         {isTop && (
@@ -402,16 +440,16 @@ export default function TentangKamiPage() {
                           </div>
                         )}
                       </div>
-                    </div>
+                    </MotionCard>
                   );
                 })}
-              </div>
+              </CardsReveal>
             </div>
 
             {/* Mobile / Tablet View: Vertical Timeline */}
-            <div className="md:hidden relative pl-6 space-y-8 before:absolute before:top-3 before:bottom-3 before:left-3.5 before:w-0.5 before:bg-[#CBDFF5]">
+            <CardsReveal className="md:hidden relative pl-6 space-y-8 before:absolute before:top-3 before:bottom-3 before:left-3.5 before:w-0.5 before:bg-[#CBDFF5]" staggerDelay={0.07}>
               {dict.about.processSteps.map((item, idx) => (
-                <div key={idx} className="relative flex items-start gap-4">
+                <MotionCard key={idx} hoverY={-2} hoverScale={1} className="relative flex items-start gap-4">
                   {/* Step Circle */}
                   <div className="absolute -left-6 top-0 w-8 h-8 rounded-full bg-[#004CD3] text-white font-bold text-xs flex items-center justify-center shadow-md ring-4 ring-white shrink-0">
                     {item.step}
@@ -426,18 +464,19 @@ export default function TentangKamiPage() {
                       {item.desc}
                     </p>
                   </div>
-                </div>
+                </MotionCard>
               ))}
-            </div>
+            </CardsReveal>
           </section>
 
           {/* ══════════════════════════════════════════════════════════
               SECTION 7: CTA KONSULTASI (IDENTITAS DESAIN IDEA.SUPPORT)
           ══════════════════════════════════════════════════════════ */}
-          <section
-            aria-label="Ajakan Konsultasi"
-            className="bg-white rounded-3xl sm:rounded-[36px] border border-[#D0E3F8] p-8 sm:p-12 lg:p-16 text-center shadow-xs relative overflow-hidden"
-          >
+          <ScrollReveal distance={24}>
+            <section
+              aria-label="Ajakan Konsultasi"
+              className="bg-white rounded-3xl sm:rounded-[36px] border border-[#D0E3F8] p-8 sm:p-12 lg:p-16 text-center shadow-xs relative overflow-hidden"
+            >
             {/* Ambient Background Accent */}
             <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-blue-500/5 blur-3xl pointer-events-none" />
             <div className="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-sky-400/5 blur-3xl pointer-events-none" />
@@ -451,9 +490,12 @@ export default function TentangKamiPage() {
                 <span className="text-[#38BDF8] font-bold text-lg leading-none">]</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+              <WordReveal
+                as="h2"
+                className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
+              >
                 {dict.about.ctaTitle}
-              </h2>
+              </WordReveal>
 
               <p className="mt-3.5 text-slate-600 text-sm sm:text-base leading-relaxed">
                 {dict.about.ctaSubtitle}
@@ -474,7 +516,8 @@ export default function TentangKamiPage() {
                 </Link>
               </div>
             </div>
-          </section>
+            </section>
+          </ScrollReveal>
 
         </div>
       </main>

@@ -3,6 +3,8 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WordReveal from "@/components/WordReveal";
+import { CardsReveal, MotionCard } from "@/components/CardsReveal";
 
 interface TeamMemberItem {
   id: number;
@@ -73,9 +75,9 @@ export default function TimPage() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#004CD3] tracking-tight">
+          <WordReveal as="h1" className="text-4xl sm:text-5xl font-bold text-[#004CD3] tracking-tight">
             Tim
-          </h1>
+          </WordReveal>
 
           {/* Subtitle */}
           <p className="mt-3.5 text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -88,11 +90,13 @@ export default function TimPage() {
           aria-label="Daftar Anggota Tim"
           className="max-w-4xl mx-auto px-4 sm:px-6 min-[1340px]:px-0"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <CardsReveal className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" staggerDelay={0.08}>
             {teamMembers.map((member) => (
-              <div
+              <MotionCard
                 key={member.id}
-                className="bg-white rounded-[28px] border border-[#D0E3F8] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col"
+                hoverY={-6}
+                hoverScale={1.015}
+                className="bg-white rounded-[28px] border border-[#D0E3F8] overflow-hidden shadow-xs hover:shadow-xl hover:border-[#004CD3]/50 transition-[border-color,box-shadow] duration-300 flex flex-col"
               >
                 {/* Top Half: Photo Box */}
                 <div className="bg-[#EDF5FE] pt-10 pb-8 px-6 flex flex-col items-center justify-center text-center">
@@ -172,9 +176,9 @@ export default function TimPage() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </MotionCard>
             ))}
-          </div>
+          </CardsReveal>
         </section>
       </main>
 

@@ -9,6 +9,9 @@ import PortfolioCard, { PortfolioItem } from "@/components/PortfolioCard";
 import ConceptModal from "@/components/ConceptModal";
 import ContactModal from "@/components/ContactModal";
 import { useLanguage } from "@/lib/i18n/context";
+import WordReveal from "@/components/WordReveal";
+import ScrollReveal from "@/components/ScrollReveal";
+import { CardsReveal } from "@/components/CardsReveal";
 
 export type ProjectCategory =
   | "Semua Proyek"
@@ -361,32 +364,39 @@ export default function PortofolioPage() {
             </div>
 
             {/* Main Heading dengan Aksen Warna IDEA.support */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-900 leading-[1.2] max-w-4xl mx-auto">
+            <WordReveal
+              as="h1"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-900 leading-[1.2] max-w-4xl mx-auto"
+            >
               {dict.portfolio.heroTitle1}{" "}
               <span className="text-[#004CD3]">{dict.portfolio.heroTitle2}</span>
-            </h1>
+            </WordReveal>
 
             {/* Subtitle / Deskripsi */}
-            <p className="mt-4 sm:mt-5 text-slate-600 text-sm sm:text-base md:text-[17px] max-w-2xl mx-auto leading-relaxed">
-              {dict.portfolio.heroSubtitle}
-            </p>
+            <ScrollReveal delay={0.12} distance={16}>
+              <p className="mt-4 sm:mt-5 text-slate-600 text-sm sm:text-base md:text-[17px] max-w-2xl mx-auto leading-relaxed">
+                {dict.portfolio.heroSubtitle}
+              </p>
+            </ScrollReveal>
 
             {/* Dua Tombol CTA */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mt-8 sm:mt-10">
-              <button
-                type="button"
-                onClick={() => setContactModalOpen(true)}
-                className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#004CD3] text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/25 hover:bg-[#003B86] hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer"
-              >
-                {dict.portfolio.ctaConsult}
-              </button>
-              <Link
-                href="/layanan"
-                className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-white text-slate-800 hover:text-[#004CD3] border border-[#D0E3F8] hover:border-[#004CD3]/60 font-semibold text-sm sm:text-base shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
-              >
-                {dict.portfolio.ctaPricing}
-              </Link>
-            </div>
+            <ScrollReveal delay={0.2} distance={16}>
+              <div className="inline-flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mt-8 sm:mt-10">
+                <button
+                  type="button"
+                  onClick={() => setContactModalOpen(true)}
+                  className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#004CD3] text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/25 hover:bg-[#003B86] hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer"
+                >
+                  {dict.portfolio.ctaConsult}
+                </button>
+                <Link
+                  href="/layanan"
+                  className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-white text-slate-800 hover:text-[#004CD3] border border-[#D0E3F8] hover:border-[#004CD3]/60 font-semibold text-sm sm:text-base shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+                >
+                  {dict.portfolio.ctaPricing}
+                </Link>
+              </div>
+            </ScrollReveal>
           </section>
         </div>
 
@@ -402,7 +412,7 @@ export default function PortofolioPage() {
               SECTION 2: NAVIGASI KATEGORI PROYEK (SESUAI GAMBAR REFERENSI 2)
           ══════════════════════════════════════════════════════════ */}
           <section aria-label="Navigasi Kategori Proyek" className="w-full">
-            <div className="w-full flex justify-center">
+            <ScrollReveal distance={16} className="w-full flex justify-center">
               <div className="w-full max-w-full overflow-x-auto no-scrollbar scroll-smooth py-2 px-2 sm:px-4">
                 <div className="w-max mx-auto">
                   <div
@@ -434,7 +444,7 @@ export default function PortofolioPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </section>
 
           {/* ══════════════════════════════════════════════════════════
@@ -463,7 +473,11 @@ export default function PortofolioPage() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              <CardsReveal
+                key={activeCategory}
+                staggerDelay={0.07}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+              >
                 {filteredProjects.map((item) => (
                   <PortfolioCard
                     key={item.id}
@@ -471,7 +485,7 @@ export default function PortofolioPage() {
                     onViewConcept={handleViewConcept}
                   />
                 ))}
-              </div>
+              </CardsReveal>
             )}
           </section>
 

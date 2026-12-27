@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import IdeaSupportLogo from "./IdeaSupportLogo";
 import { useLanguage } from "@/lib/i18n/context";
+import ScrollReveal from "./ScrollReveal";
 
 const WA_NUMBER = "6285111247285";
 const CURRENT_YEAR = 2026;
@@ -20,7 +21,7 @@ export default function Footer() {
     >
       <div className="w-full max-w-[1536px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 pt-16 sm:pt-20 pb-0 relative z-10">
         {/* Top 3-Column Layout — Full & Spacious */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 xl:gap-16 items-start">
+        <ScrollReveal distance={24} className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 xl:gap-16 items-start">
           
           {/* 1. Left Column: Brand Info (~4 cols) */}
           <div className="lg:col-span-4 space-y-4 sm:space-y-5">
@@ -182,7 +183,7 @@ export default function Footer() {
             </div>
           </div>
 
-        </div>
+        </ScrollReveal>
 
         {/* Divider */}
         <div className="my-10 sm:my-12 h-px w-full bg-white/20" aria-hidden="true" />
@@ -202,7 +203,7 @@ export default function Footer() {
         </div>
 
         {/* Giant Watermark Brand Text at the Bottom — Tone-on-Tone Deep Blue (#003582 on #004CD3) */}
-        <div className="w-full select-none pointer-events-none mt-6 sm:mt-10 pb-4 sm:pb-6">
+        <ScrollReveal delay={0.08} distance={20} className="w-full select-none pointer-events-none mt-6 sm:mt-10 pb-4 sm:pb-6">
           <svg
             viewBox="0 0 1200 210"
             className="w-full h-auto block select-none pointer-events-none"
@@ -221,7 +222,7 @@ export default function Footer() {
               Idea.support
             </text>
           </svg>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

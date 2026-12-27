@@ -2,6 +2,7 @@
 
 import React from "react";
 import PortfolioPreview, { ProjectCategory } from "./PortfolioPreview";
+import { MotionCard } from "./CardsReveal";
 import { useLanguage } from "@/lib/i18n/context";
 
 export interface PortfolioItem {
@@ -30,7 +31,12 @@ export default function PortfolioCard({ item, onViewConcept }: PortfolioCardProp
   }
 
   return (
-    <div className="rounded-3xl border border-[#D0E3F8] overflow-hidden shadow-xs hover:border-[#004CD3]/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group h-full">
+    <MotionCard
+      hoverY={-6}
+      hoverScale={1.015}
+      tapScale={0.985}
+      className="rounded-3xl border border-[#D0E3F8] overflow-hidden shadow-xs hover:border-[#004CD3]/60 hover:shadow-xl transition-[border-color,box-shadow] duration-300 flex flex-col group h-full"
+    >
       {/* Top Part: Seamless Mockup Preview Header */}
       <button
         type="button"
@@ -94,6 +100,6 @@ export default function PortfolioCard({ item, onViewConcept }: PortfolioCardProp
           </button>
         </div>
       </div>
-    </div>
+    </MotionCard>
   );
 }

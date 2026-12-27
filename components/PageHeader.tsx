@@ -1,4 +1,6 @@
 import React from "react";
+import WordReveal from "./WordReveal";
+import ScrollReveal from "./ScrollReveal";
 
 export interface PageHeaderProps {
   badgeText: string;
@@ -30,29 +32,41 @@ export default function PageHeader({
 
       {/* Main Heading */}
       {titleCustom ? (
-        <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-tight text-center leading-[1.2]">
+        <WordReveal
+          as="h1"
+          className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-tight text-center leading-[1.2]"
+        >
           {titleCustom}
-        </h1>
+        </WordReveal>
       ) : (
-        <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-tight text-center leading-[1.2] flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <WordReveal
+          as="h1"
+          className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-tight text-center leading-[1.2] flex flex-wrap items-center justify-center gap-x-3 gap-y-1"
+        >
           {titleBlue && <span className="text-[#004CD3]">{titleBlue}</span>}
           {titleDark === "idea.support" ? (
             <span className="text-[#171717] font-semibold">idea.support</span>
           ) : (
             titleDark && <span className="text-[#171717]">{titleDark}</span>
           )}
-        </h1>
+        </WordReveal>
       )}
 
       {/* Subtitle if available */}
       {subtitle && (
-        <p className="mt-4 text-[#666666] text-sm sm:text-[15.5px] max-w-3xl leading-relaxed">
-          {subtitle}
-        </p>
+        <ScrollReveal delay={0.12} distance={16}>
+          <p className="mt-4 text-[#666666] text-sm sm:text-[15.5px] max-w-3xl leading-relaxed">
+            {subtitle}
+          </p>
+        </ScrollReveal>
       )}
 
       {/* Filter pills or action buttons */}
-      {children && <div className="mt-6 sm:mt-8 w-full flex justify-center">{children}</div>}
+      {children && (
+        <ScrollReveal delay={0.18} distance={16} className="mt-6 sm:mt-8 w-full flex justify-center">
+          {children}
+        </ScrollReveal>
+      )}
     </section>
   );
 }
