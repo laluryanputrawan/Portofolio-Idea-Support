@@ -153,7 +153,7 @@ export default function KontakPage() {
                 {/* Website */}
                 <MotionCard hoverY={-4} hoverScale={1.02} tapScale={0.98}>
                   <a
-                    href="https://idea-support.com"
+                    href="https://ideasup.tech/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3.5 bg-white rounded-2xl border border-[#D0E3F8] p-4 hover:border-[#004CD3]/40 hover:shadow-md transition-[border-color,box-shadow] group h-full"
@@ -166,7 +166,7 @@ export default function KontakPage() {
                     </div>
                     <div>
                       <div className="font-bold text-slate-900 text-sm">Website</div>
-                      <div className="text-xs text-slate-500 mt-0.5">idea-support.com</div>
+                      <div className="text-xs text-slate-500 mt-0.5">ideasup.tech</div>
                     </div>
                   </a>
                 </MotionCard>

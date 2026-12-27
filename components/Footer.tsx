@@ -160,7 +160,7 @@ export default function Footer() {
 
               {/* Website Card */}
               <a
-                href="https://idea-support.com"
+                href="https://ideasup.tech/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#003B86] border border-white/15 hover:border-white/30 rounded-2xl p-3 sm:p-3.5 flex items-center gap-3 transition-all hover:bg-[#003478] group shadow-xs"
@@ -176,7 +176,7 @@ export default function Footer() {
                     Website
                   </div>
                   <div className="text-[11px] text-blue-100 truncate mt-0.5">
-                    idea-support.com
+                    ideasup.tech
                   </div>
                 </div>
               </a>
