@@ -135,7 +135,7 @@ export default function LayananPage() {
       {/* Main Content */}
       <main className="flex-1 pb-0">
         {/* SECTION INFORMASI LAYANAN (LIGHT CARDS) */}
-        <section aria-label="Informasi Layanan" className="max-w-[1298px] mx-auto px-4 sm:px-6 min-[1340px]:px-0 pt-8 sm:pt-12 md:pt-16">
+        <section aria-label={dict.aria.servicesInfo} className="max-w-[1298px] mx-auto px-4 sm:px-6 min-[1340px]:px-0 pt-8 sm:pt-12 md:pt-16">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-2 mb-3">

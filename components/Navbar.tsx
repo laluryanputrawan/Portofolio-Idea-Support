@@ -121,7 +121,7 @@ export default function Navbar({ activePage }: NavbarProps) {
             }`}
           >
             <nav
-              aria-label="Navigasi Utama"
+              aria-label={dict.aria.mainNav}
               className={`flex-1 min-w-0 rounded-full px-3.5 sm:px-6 flex items-center border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isCompact ? "justify-between lg:justify-center" : "justify-between"
               } ${
@@ -189,7 +189,7 @@ export default function Navbar({ activePage }: NavbarProps) {
                   className="hidden md:flex lg:hidden text-gray-700 p-2 rounded-full hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004CD3]"
                   aria-expanded={mobileMenuOpen}
                   aria-controls="mobile-menu"
-                  aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu navigasi"}
+                  aria-label={mobileMenuOpen ? dict.aria.closeMenu : dict.aria.openMenu}
                 >
                   {mobileMenuOpen ? (
                     <svg
@@ -290,7 +290,7 @@ export default function Navbar({ activePage }: NavbarProps) {
 
       {/* Mobile Bottom Navigation Bar (< 768px): icon-only, label appears beside icon when clicked/active */}
       <nav
-        aria-label="Navigasi Mobile"
+        aria-label={dict.aria.mobileNav}
         className="md:hidden fixed bottom-0 inset-x-0 z-40 w-full bg-gradient-to-r from-[#07142B]/95 via-[#0C2148]/95 to-[#07142B]/95 backdrop-blur-2xl border-t border-[#60A5FA]/25 shadow-[0_-12px_36px_-8px_rgba(0,76,211,0.38)] pb-[env(safe-area-inset-bottom)]"
       >
         <LayoutGroup id="mobile-bottom-nav">

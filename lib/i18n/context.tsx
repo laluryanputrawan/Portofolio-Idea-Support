@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import { MotionConfig } from "motion/react";
 import { Language, Translations } from "./types";
 import { idTranslations } from "./id";
@@ -20,6 +21,7 @@ const STORAGE_KEY = "idea_support_lang";
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("id");
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
   // Default saat website dibuka adalah ID (Indonesia).
   // Menggunakan sessionStorage agar pilihan bahasa tetap aktif selama sesi browsing
@@ -56,6 +58,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const dict = useMemo(() => {
     return language === "en" ? enTranslations : idTranslations;
   }, [language]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const titleMap: Record<string, string> = {
+      "/": dict.meta.homeTitle,
+      "/layanan": dict.meta.servicesTitle,
+      "/portofolio": dict.meta.portfolioTitle,
+      "/tentang-kami": dict.meta.aboutTitle,
+      "/kontak": dict.meta.contactTitle,
+      "/klien-kami": dict.meta.clientsTitle,
+      "/tim": dict.meta.teamTitle,
+    };
+    const nextTitle = titleMap[pathname || "/"];
+    if (nextTitle) {
+      document.title = nextTitle;
+    }
+  }, [mounted, pathname, dict]);
 
   // Nested property lookup helper: t("nav.home")
   const t = (path: string, fallback?: string): string => {

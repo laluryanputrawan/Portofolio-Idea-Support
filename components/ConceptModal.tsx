@@ -383,7 +383,7 @@ export default function ConceptModal({
               data-handle-tap="true"
               role="button"
               tabIndex={0}
-              aria-label="Geser atau ketuk untuk mengubah ukuran panel"
+              aria-label={dict.aria.resizePanel}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
@@ -419,7 +419,7 @@ export default function ConceptModal({
                     setSnap((prev) => (prev === "expanded" ? "medium" : "expanded"))
                   }
                   className="w-8 h-8 rounded-full border border-slate-200 text-slate-500 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
-                  aria-label={snap === "expanded" ? "Perkecil panel" : "Perluas panel"}
+                  aria-label={snap === "expanded" ? dict.aria.shrinkPanel : dict.aria.expandPanel}
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     {snap === "expanded" ? (

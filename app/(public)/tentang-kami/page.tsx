@@ -77,7 +77,7 @@ export default function TentangKamiPage() {
           {/* ══════════════════════════════════════════════════════════
               SECTION 1: HERO TENTANG KAMI
           ══════════════════════════════════════════════════════════ */}
-          <section aria-label="Hero Tentang Kami" className="text-center max-w-4xl mx-auto pt-4 sm:pt-6">
+          <section aria-label={dict.aria.aboutHero} className="text-center max-w-4xl mx-auto pt-4 sm:pt-6">
             {/* Eyebrow Label */}
             <div className="inline-flex items-center gap-2 mb-4">
               <span className="text-[#38BDF8] font-bold text-lg sm:text-xl leading-none">[</span>
@@ -138,7 +138,7 @@ export default function TentangKamiPage() {
               SECTION 2: CERITA KAMI (2 KOLOM: CERITA & 3 CARD STATISTIK)
           ══════════════════════════════════════════════════════════ */}
           <section
-            aria-label="Cerita Kami"
+            aria-label={dict.aria.aboutStory}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
             {/* Kolom Kiri: Cerita Perusahaan (~7 cols) */}
@@ -229,7 +229,7 @@ export default function TentangKamiPage() {
           {/* ══════════════════════════════════════════════════════════
               SECTION 4: TIM KAMI (ANGGOTA TIM DALAM SATU BARIS)
           ══════════════════════════════════════════════════════════ */}
-          <section aria-label="Tim Kami">
+          <section aria-label={dict.aria.aboutTeam}>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="text-[#38BDF8] font-bold text-lg leading-none">[</span>
@@ -318,7 +318,7 @@ export default function TentangKamiPage() {
           {/* ══════════════════════════════════════════════════════════
               SECTION 5: PRINSIP KERJA KAMI (4 CARD)
           ══════════════════════════════════════════════════════════ */}
-          <section aria-label="Prinsip Kerja Kami">
+          <section aria-label={dict.aria.aboutPrinciples}>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="text-[#38BDF8] font-bold text-lg leading-none">[</span>
@@ -375,7 +375,7 @@ export default function TentangKamiPage() {
           {/* ══════════════════════════════════════════════════════════
               SECTION 6: PROSES KERJA (HORIZONTAL 6 TAHAPAN TIMELINE)
           ══════════════════════════════════════════════════════════ */}
-          <section aria-label="Alur Proses Kerja">
+          <section aria-label={dict.aria.aboutProcess}>
             <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="text-[#38BDF8] font-bold text-lg leading-none">[</span>
@@ -474,7 +474,7 @@ export default function TentangKamiPage() {
           ══════════════════════════════════════════════════════════ */}
           <ScrollReveal distance={24}>
             <section
-              aria-label="Ajakan Konsultasi"
+              aria-label={dict.aria.aboutCta}
               className="bg-white rounded-3xl sm:rounded-[36px] border border-[#D0E3F8] p-8 sm:p-12 lg:p-16 text-center shadow-xs relative overflow-hidden"
             >
             {/* Ambient Background Accent */}

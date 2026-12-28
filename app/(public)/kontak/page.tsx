@@ -54,7 +54,7 @@ export default function KontakPage() {
           {/* Two-column layout */}
           <section
             id="kontak-section"
-            aria-label="Kontak dan Konsultasi"
+            aria-label={dict.aria.contactConsult}
             className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start"
           >
             {/* ── LEFT COLUMN ── */}

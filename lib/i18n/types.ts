@@ -195,5 +195,59 @@ export interface Translations {
     copyright: string;
     privacyPolicy: string;
   };
+  meta: {
+    homeTitle: string;
+    servicesTitle: string;
+    portfolioTitle: string;
+    aboutTitle: string;
+    contactTitle: string;
+    clientsTitle: string;
+    teamTitle: string;
+  };
+  aria: {
+    mainNav: string;
+    mobileNav: string;
+    openMenu: string;
+    closeMenu: string;
+    clientLogos: string;
+    filterCategory: string;
+    resizePanel: string;
+    shrinkPanel: string;
+    expandPanel: string;
+    servicesInfo: string;
+    contactConsult: string;
+    portfolioHero: string;
+    portfolioProjectCategories: string;
+    portfolioCategories: string;
+    portfolioList: string;
+    aboutHero: string;
+    aboutStory: string;
+    aboutTeam: string;
+    aboutPrinciples: string;
+    aboutProcess: string;
+    aboutCta: string;
+    teamHeader: string;
+    teamList: string;
+    clientsList: string;
+    langSelector: string;
+    langToggleLabel: string;
+    langToggleTitle: string;
+  };
+  clientsPage: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    pillars: {
+      title: string;
+      desc: string;
+    }[];
+  };
+  teamPage: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    photoLabel: string;
+    placeholderLabel: string;
+  };
 }
 

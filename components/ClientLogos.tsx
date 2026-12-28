@@ -202,7 +202,7 @@ export default function ClientLogos({
     >
       <section
         id="klien"
-        aria-label="Logo Klien Idea.support"
+        aria-label={dict.aria.clientLogos}
         className="w-full py-4 sm:py-6 overflow-hidden"
       >
       <div className="flex items-center gap-0">

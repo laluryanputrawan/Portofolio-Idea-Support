@@ -351,7 +351,7 @@ export default function PortofolioPage() {
               SECTION 1: HERO PORTOFOLIO (SESUAI GAMBAR REFERENSI 1)
           ══════════════════════════════════════════════════════════ */}
           <section
-            aria-label="Hero Portofolio"
+            aria-label={dict.aria.portfolioHero}
             className="text-center max-w-4xl mx-auto pt-6 sm:pt-10 md:pt-14"
           >
             {/* Eyebrow Label: [ PORTOFOLIO ] */}
@@ -411,13 +411,13 @@ export default function PortofolioPage() {
           {/* ══════════════════════════════════════════════════════════
               SECTION 2: NAVIGASI KATEGORI PROYEK (SESUAI GAMBAR REFERENSI 2)
           ══════════════════════════════════════════════════════════ */}
-          <section aria-label="Navigasi Kategori Proyek" className="w-full">
+          <section aria-label={dict.aria.portfolioProjectCategories} className="w-full">
             <ScrollReveal distance={16} className="w-full flex justify-center">
               <div className="w-full max-w-full overflow-x-auto no-scrollbar scroll-smooth py-2 px-2 sm:px-4">
                 <div className="w-max mx-auto">
                   <div
                     role="tablist"
-                    aria-label="Kategori Portofolio"
+                    aria-label={dict.aria.portfolioCategories}
                     className="inline-flex items-center p-1 sm:p-1.5 rounded-full border border-[#D0E3F8] bg-white shadow-xs gap-1 sm:gap-1.5"
                   >
                     {portfolioCategories.map((cat) => {
@@ -450,7 +450,7 @@ export default function PortofolioPage() {
           {/* ══════════════════════════════════════════════════════════
               SECTION 3 & 4: AREA DAFTAR PROYEK (RESPONSIVE GRID)
           ══════════════════════════════════════════════════════════ */}
-          <section aria-label="Daftar Portofolio Proyek">
+          <section aria-label={dict.aria.portfolioList}>
             {filteredProjects.length === 0 ? (
               <div className="text-center py-16 text-slate-500 bg-white rounded-3xl border border-[#D0E3F8] p-8 max-w-xl mx-auto shadow-xs">
                 <div className="w-12 h-12 rounded-full bg-[#EDF5FE] text-[#004CD3] flex items-center justify-center mx-auto mb-3">

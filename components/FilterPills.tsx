@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/lib/i18n/context";
 
 export type FilterCategory = "More" | "Website" | "Mobile";
 
@@ -15,10 +16,12 @@ export default function FilterPills({
   onSelectCategory,
   categories = ["More", "Website", "Mobile"],
 }: FilterPillsProps) {
+  const { dict } = useLanguage();
+
   return (
     <div
       role="tablist"
-      aria-label="Filter Kategori"
+      aria-label={dict.aria.filterCategory}
       className="inline-flex items-center gap-4 sm:gap-6 p-1 max-w-full overflow-x-auto"
     >
       {categories.map((cat) => {

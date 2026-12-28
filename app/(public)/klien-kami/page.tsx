@@ -7,8 +7,10 @@ import { clientLogoBaseItems } from "@/components/ClientLogos";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { CardsReveal, MotionCard } from "@/components/CardsReveal";
+import { useLanguage } from "@/lib/i18n/context";
 
 export default function KlienKamiPage() {
+  const { dict } = useLanguage();
   const logos = [
     ...clientLogoBaseItems.map((item) => ({ ...item, id: `${item.key}-1` })),
     ...clientLogoBaseItems.map((item) => ({ ...item, id: `${item.key}-2` })),
@@ -23,14 +25,14 @@ export default function KlienKamiPage() {
       <main className="flex-1 pb-16 sm:pb-24">
         {/* Page Header */}
         <PageHeader
-          badgeText="Klien Kami"
-          titleBlue="Lebih dari 10 ++ Bisnis Percaya Kami"
-          subtitle="Kami bangga telah dipercaya oleh berbagai bisnis dan institusi dalam merancang serta mengembangkan produk digital berkualitas."
+          badgeText={dict.clientsPage.badge}
+          titleBlue={dict.clientsPage.title}
+          subtitle={dict.clientsPage.subtitle}
         />
 
         {/* White Horizontal Client Logos Area with Infinite Moving Animation */}
         <section
-          aria-label="Daftar Logo Klien"
+          aria-label={dict.aria.clientsList}
           className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-2"
         >
           <ScrollReveal distance={22}>
@@ -91,10 +93,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                Kemitraan Jangka Panjang
+                {dict.clientsPage.pillars[0].title}
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                Kami mendampingi proses mulai dari fase inisiasi hingga pasca peluncuran dengan pemeliharaan teratur.
+                {dict.clientsPage.pillars[0].desc}
               </p>
             </MotionCard>
 
@@ -105,10 +107,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                Solusi Cepat & Terukur
+                {dict.clientsPage.pillars[1].title}
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                Arsitektur kode dan desain yang fleksibel, siap beradaptasi dengan skala bisnis yang berkembang.
+                {dict.clientsPage.pillars[1].desc}
               </p>
             </MotionCard>
 
@@ -119,10 +121,10 @@ export default function KlienKamiPage() {
                 </svg>
               </div>
               <h3 className="font-bold text-slate-900 text-base mb-1.5">
-                Komunikasi Transparan
+                {dict.clientsPage.pillars[2].title}
               </h3>
               <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-                Update berkala dan laporan progres mingguan memastikan target selalu tercapai sesuai kesepakatan.
+                {dict.clientsPage.pillars[2].desc}
               </p>
             </MotionCard>
           </CardsReveal>

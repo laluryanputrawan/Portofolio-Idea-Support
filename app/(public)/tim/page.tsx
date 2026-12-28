@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WordReveal from "@/components/WordReveal";
 import { CardsReveal, MotionCard } from "@/components/CardsReveal";
+import { useLanguage } from "@/lib/i18n/context";
 
 interface TeamMemberItem {
   id: number;
@@ -51,6 +52,8 @@ const teamMembers: TeamMemberItem[] = [
 ];
 
 export default function TimPage() {
+  const { dict } = useLanguage();
+
   return (
     <div className="min-h-screen flex flex-col justify-between bg-transparent selection:bg-[#004CD3] selection:text-white">
       {/* Top Navbar */}
@@ -60,7 +63,7 @@ export default function TimPage() {
       <main className="flex-1 pb-16 sm:pb-24 pt-10 sm:pt-14">
         {/* Header Section */}
         <section
-          aria-label="Judul Halaman Tim"
+          aria-label={dict.aria.teamHeader}
           className="text-center px-4 sm:px-6 max-w-4xl mx-auto mb-10 sm:mb-12"
         >
           {/* Badge Pill: Tim idea.support */}
@@ -70,24 +73,24 @@ export default function TimPage() {
               aria-hidden="true"
             />
             <span className="text-xs sm:text-[13px] font-medium text-slate-800">
-              Tim idea.support
+              {dict.teamPage.badge}
             </span>
           </div>
 
           {/* Heading */}
           <WordReveal as="h1" className="text-4xl sm:text-5xl font-bold text-[#004CD3] tracking-tight">
-            Tim
+            {dict.teamPage.title}
           </WordReveal>
 
           {/* Subtitle */}
           <p className="mt-3.5 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Kenali tim di balik ide dan produk digital.
+            {dict.teamPage.subtitle}
           </p>
         </section>
 
         {/* 2x2 Team Grid */}
         <section
-          aria-label="Daftar Anggota Tim"
+          aria-label={dict.aria.teamList}
           className="max-w-4xl mx-auto px-4 sm:px-6 min-[1340px]:px-0"
         >
           <CardsReveal className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" staggerDelay={0.08}>
@@ -127,10 +130,10 @@ export default function TimPage() {
                       </div>
 
                       <span className="font-semibold text-slate-700 text-sm sm:text-[15px] mb-1">
-                        Foto anggota
+                        {dict.teamPage.photoLabel}
                       </span>
                       <span className="text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-wider uppercase">
-                        PLACEHOLDER · DAPAT DIGANTI
+                        {dict.teamPage.placeholderLabel}
                       </span>
                     </>
                   )}
