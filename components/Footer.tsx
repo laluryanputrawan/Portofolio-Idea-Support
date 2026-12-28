@@ -5,6 +5,7 @@ import Link from "next/link";
 import IdeaSupportLogo from "./IdeaSupportLogo";
 import { useLanguage } from "@/lib/i18n/context";
 import ScrollReveal from "./ScrollReveal";
+import VantaNetBackground from "./VantaNetBackground";
 
 const WA_NUMBER = "6285111247285";
 const CURRENT_YEAR = 2026;
@@ -19,6 +20,21 @@ export default function Footer() {
       aria-label="Footer"
       className="w-full mt-auto bg-[#004CD3] text-white border-t border-[#003B86] relative overflow-hidden pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0"
     >
+      {/* Interactive Vanta.js NET Background matching footer cobalt blue palette */}
+      <VantaNetBackground
+        color={0x38bdf8}
+        backgroundColor={0x004cd3}
+        points={10}
+        maxDistance={21}
+        spacing={17}
+        showDots={true}
+        className="z-0 opacity-75"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-[#004CD3]/40 via-transparent to-[#003582]/45"
+      />
+
       <div className="w-full max-w-[1536px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 pt-16 sm:pt-20 pb-0 relative z-10">
         {/* Top 3-Column Layout — Full & Spacious */}
         <ScrollReveal distance={24} className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 xl:gap-16 items-start">
@@ -40,9 +56,9 @@ export default function Footer() {
 
           {/* 2. Middle Column: Layanan (~4 cols) */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs sm:text-[13px] font-bold text-white tracking-wider uppercase mb-5">
+            <h2 className="text-xs sm:text-[13px] font-bold text-white tracking-wider uppercase mb-5">
               {dict.footer.servicesTitle}
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 sm:gap-x-10 gap-y-3">
               {/* Sub-column 1 */}
               <ul className="space-y-3">
@@ -76,9 +92,9 @@ export default function Footer() {
 
           {/* 3. Right Column: Hubungi Kami Cards (~4 cols, 2x2 Grid) */}
           <div className="lg:col-span-4">
-            <h3 className="text-xs sm:text-[13px] font-bold text-white tracking-wider uppercase mb-5">
+            <h2 className="text-xs sm:text-[13px] font-bold text-white tracking-wider uppercase mb-5">
               {dict.footer.contactTitle}
-            </h3>
+            </h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* WhatsApp Card */}

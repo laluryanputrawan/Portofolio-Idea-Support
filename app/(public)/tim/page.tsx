@@ -139,9 +139,9 @@ export default function TimPage() {
                 {/* Bottom Half: Name, Role, and Social Links */}
                 <div className="bg-white p-6 sm:p-7 flex flex-col flex-1 justify-between">
                   <div>
-                    <h3 className="font-bold text-slate-900 text-lg sm:text-xl">
+                    <h2 className="font-bold text-slate-900 text-lg sm:text-xl">
                       {member.name}
-                    </h3>
+                    </h2>
                     <p className="text-sm text-slate-500 font-normal mt-1">
                       {member.role}
                     </p>

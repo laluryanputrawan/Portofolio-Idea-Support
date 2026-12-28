@@ -17,6 +17,21 @@ export const enTranslations: Translations = {
       "We craft custom websites, mobile applications, and digital solutions for growing businesses. Transparent from brief to launch, delivered clean and ready to scale.",
     heroCta: "Free Consultation",
     trustedBy: "TRUSTED BY",
+    servicesBadge: "OUR SERVICES",
+    servicesTitle: "Complete Digital Solutions for Business Growth",
+    servicesSubtitle:
+      "From high-converting landing pages to custom web applications — every project is built with clean custom code.",
+    servicesCta: "View All Services & Pricing",
+    portfolioBadge: "FEATURED PORTFOLIO",
+    portfolioTitle: "Selected Work Built for Real Businesses",
+    portfolioSubtitle:
+      "Explore curated web and mobile projects tailored specifically to each client's business objectives.",
+    portfolioCta: "Explore Full Portfolio",
+    ctaTitle: "Ready to Launch Your Digital Product?",
+    ctaSubtitle:
+      "Discuss your website or application goals directly with the Idea.support engineering and design team — free and zero commitment.",
+    ctaPrimary: "Consult via WhatsApp",
+    ctaSecondary: "View Pricing Plans",
   },
   contactModal: {
     freeBadge: "Consultation",
@@ -724,9 +739,8 @@ export const enTranslations: Translations = {
     budgetLabel: "Estimated Budget",
     budgetPlaceholder: "Select your project budget range",
     budgetOptions: [
-      "Under Rp 1,000,000",
-      "Rp 1,000,000 – Rp 3,000,000",
-      "Rp 3,000,000 – Rp 5,000,000",
+      "Rp 1,100,000 – Rp 2,100,000",
+      "Rp 2,100,000 – Rp 5,000,000",
       "Rp 5,000,000 – Rp 10,000,000",
       "Rp 10,000,000 – Rp 20,000,000",
       "Above Rp 20,000,000",

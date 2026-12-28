@@ -1,10 +1,12 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import { MotionConfig } from "motion/react";
 import { Language, Translations } from "./types";
 import { idTranslations } from "./id";
 import { enTranslations } from "./en";
+import { getRouteSeo } from "../seo";
 
 interface LanguageContextType {
   language: Language;
@@ -18,6 +20,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 const STORAGE_KEY = "idea_support_lang";
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [language, setLanguageState] = useState<Language>("id");
   const [mounted, setMounted] = useState(false);
 
@@ -42,6 +45,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       // Abaikan jika ada batasan akses storage di browser
     }
   }, []);
+
+  useEffect(() => {
+    const seo = getRouteSeo(pathname, language);
+    if (document.title !== seo.title) {
+      document.title = seo.title;
+    }
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && metaDesc.getAttribute("content") !== seo.description) {
+      metaDesc.setAttribute("content", seo.description);
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && ogTitle.getAttribute("content") !== seo.title) {
+      ogTitle.setAttribute("content", seo.title);
+    }
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && ogDesc.getAttribute("content") !== seo.description) {
+      ogDesc.setAttribute("content", seo.description);
+    }
+  }, [pathname, language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);

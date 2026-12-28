@@ -1,14 +1,23 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/context";
 
 const WA_NUMBER = "6285111247285";
 
 export default function FloatingChat() {
   const { language } = useLanguage();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const isContactPage = pathname?.startsWith("/kontak");
+
+  useEffect(() => {
+    if (isContactPage) {
+      setIsOpen(false);
+    }
+  }, [isContactPage]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -19,6 +28,8 @@ export default function FloatingChat() {
     }
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
+
+  if (isContactPage) return null;
 
   const copy =
     language === "en"
