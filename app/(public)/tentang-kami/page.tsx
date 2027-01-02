@@ -14,10 +14,11 @@ import { CardsReveal, MotionCard } from "@/components/CardsReveal";
 const teamMembers = [
   {
     name: "Agus",
-    roleDefault: "BackEnd Developer",
+    roleDefault: "Founder & Full-Stack Developer",
     initials: "AG",
     image: "/assets/agus.png",
     accentGradient: "from-[#009EDB] via-[#0074CD] to-[#004CD3]",
+    portfolioUrl: "https://perawita-yasa-murex.vercel.app/",
   },
   {
     name: "Ryan",
@@ -308,6 +309,17 @@ export default function TentangKamiPage() {
                       <p className="text-xs sm:text-[13px] text-[#004CD3] font-semibold mt-0.5">
                         {localizedRole}
                       </p>
+                      {"portfolioUrl" in member && member.portfolioUrl && (
+                        <a
+                          href={member.portfolioUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-[#004CD3] hover:underline transition-colors"
+                        >
+                          <span>Portofolio</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
                     </div>
                   </MotionCard>
                 );

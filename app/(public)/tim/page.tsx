@@ -14,16 +14,18 @@ interface TeamMemberItem {
   image?: string;
   linkedinUrl: string;
   instagramUrl: string;
+  portfolioUrl?: string;
 }
 
 const teamMembers: TeamMemberItem[] = [
   {
     id: 1,
     name: "Agus",
-    role: "BackEnd Developer",
+    role: "Founder & Full-Stack Developer",
     image: "/assets/agus.png",
     linkedinUrl: "https://linkedin.com",
     instagramUrl: "https://instagram.com",
+    portfolioUrl: "https://perawita-yasa-murex.vercel.app/",
   },
   {
     id: 2,
@@ -146,14 +148,14 @@ export default function TimPage() {
                       {member.name}
                     </h2>
                     <p className="text-sm text-slate-500 font-normal mt-1">
-                      {member.role}
+                      {dict.about.teamRoles[member.name] || member.role}
                     </p>
                   </div>
 
                   {/* Divider & Social Links */}
                   <div>
                     <div className="border-t border-slate-100 my-4" aria-hidden="true" />
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-wrap items-center gap-6">
                       <a
                         href={member.linkedinUrl}
                         target="_blank"
@@ -176,6 +178,19 @@ export default function TimPage() {
                           ↗
                         </span>
                       </a>
+                      {member.portfolioUrl && (
+                        <a
+                          href={member.portfolioUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-semibold text-[#004CD3] hover:underline inline-flex items-center gap-1 group"
+                        >
+                          <span>Portofolio</span>
+                          <span className="text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                            ↗
+                          </span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

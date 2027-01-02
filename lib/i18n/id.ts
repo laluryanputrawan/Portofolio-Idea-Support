@@ -706,7 +706,7 @@ export const idTranslations: Translations = {
     teamSubtitle:
       "Tim yang terlibat langsung — Anda berkomunikasi dengan orang yang benar-benar mengerjakan website Anda.",
     teamRoles: {
-      Agus: "BackEnd Developer",
+      Agus: "Founder & Full-Stack Developer",
       Ryan: "UI/UX Designer",
       Agil: "FrontEnd Developer",
       Khaeri: "BackEnd Developer",
