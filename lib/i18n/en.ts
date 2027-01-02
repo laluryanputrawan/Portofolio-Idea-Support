@@ -706,7 +706,7 @@ export const enTranslations: Translations = {
     teamSubtitle:
       "Direct communication with the actual engineers and designers crafting your product.",
     teamRoles: {
-      Agus: "Founder & Full-Stack Developer",
+      Agus: "Lead Tech & Team",
       Ryan: "UI/UX Designer",
       Agil: "FrontEnd Developer",
       Khaeri: "BackEnd Developer",

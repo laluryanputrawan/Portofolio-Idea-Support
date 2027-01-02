@@ -21,7 +21,7 @@ const teamMembers: TeamMemberItem[] = [
   {
     id: 1,
     name: "Agus",
-    role: "Founder & Full-Stack Developer",
+    role: "Lead Tech & Team",
     image: "/assets/agus.png",
     linkedinUrl: "https://linkedin.com",
     instagramUrl: "https://instagram.com",

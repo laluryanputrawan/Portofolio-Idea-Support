@@ -14,7 +14,7 @@ import { CardsReveal, MotionCard } from "@/components/CardsReveal";
 const teamMembers = [
   {
     name: "Agus",
-    roleDefault: "Founder & Full-Stack Developer",
+    roleDefault: "Lead Tech & Team",
     initials: "AG",
     image: "/assets/agus.png",
     accentGradient: "from-[#009EDB] via-[#0074CD] to-[#004CD3]",
