@@ -265,9 +265,9 @@ export default function TentangKamiPage() {
                       
                       {/* Top Text inside Capsule (Name & Role) */}
                       <div className="pt-6 sm:pt-7 text-center z-20 w-full px-3">
-                        <h4 className="font-bold text-white text-base sm:text-lg tracking-tight leading-tight">
+                        <h3 className="font-bold text-white text-base sm:text-lg tracking-tight leading-tight">
                           {member.name}
-                        </h4>
+                        </h3>
                         <p className="text-[11px] sm:text-xs text-white/90 leading-snug mt-1 font-normal line-clamp-2">
                           {localizedRole}
                         </p>
@@ -406,9 +406,9 @@ export default function TentangKamiPage() {
                       <div className="h-[140px] flex flex-col justify-end text-center px-1">
                         {isTop && (
                           <div className="space-y-1.5 animate-fadeIn">
-                            <h4 className="font-bold text-slate-900 text-sm lg:text-[15px] leading-snug">
+                            <h3 className="font-bold text-slate-900 text-sm lg:text-[15px] leading-snug">
                               {item.title}
-                            </h4>
+                            </h3>
                             <p className="text-[11px] lg:text-xs text-slate-500 leading-relaxed">
                               {item.desc}
                             </p>
@@ -431,9 +431,9 @@ export default function TentangKamiPage() {
                           <div className="space-y-1.5 animate-fadeIn">
                             {/* Tiny vertical tick up */}
                             <div className="w-0.5 h-3 bg-[#004CD3] mx-auto mb-1" />
-                            <h4 className="font-bold text-slate-900 text-sm lg:text-[15px] leading-snug">
+                            <h3 className="font-bold text-slate-900 text-sm lg:text-[15px] leading-snug">
                               {item.title}
-                            </h4>
+                            </h3>
                             <p className="text-[11px] lg:text-xs text-slate-500 leading-relaxed">
                               {item.desc}
                             </p>
@@ -457,9 +457,9 @@ export default function TentangKamiPage() {
 
                   {/* Card Content */}
                   <div className="bg-white rounded-2xl border border-[#D0E3F8] p-5 shadow-xs flex-1">
-                    <h4 className="font-bold text-slate-900 text-base mb-1">
+                    <h3 className="font-bold text-slate-900 text-base mb-1">
                       {item.title}
-                    </h4>
+                    </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                       {item.desc}
                     </p>

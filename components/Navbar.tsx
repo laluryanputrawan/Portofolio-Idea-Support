@@ -274,13 +274,17 @@ export default function Navbar({ activePage }: NavbarProps) {
 
       </header>
 
-      {/* Mobile Decorative Floating Glass Header (< 768px, non-interactive) */}
-      <div
-        aria-hidden="true"
-        className="md:hidden fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-30 flex justify-center px-5 pointer-events-none select-none"
-      >
-        <div className="inline-flex items-center justify-center h-[54px] px-6 rounded-full bg-white/65 backdrop-blur-xl backdrop-saturate-150 border border-white/75 ring-1 ring-[#004CD3]/10 shadow-[0_14px_36px_-10px_rgba(0,60,160,0.22),0_4px_12px_-2px_rgba(0,60,160,0.08)]">
+      {/* Mobile Top Row (< 768px): Centered non-interactive floating glass logo + standalone language toggle */}
+      <div className="md:hidden fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-30 px-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 pointer-events-none">
+        <div aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="inline-flex items-center justify-center h-[52px] px-5 rounded-full bg-white/65 backdrop-blur-xl backdrop-saturate-150 border border-white/75 ring-1 ring-[#004CD3]/10 shadow-[0_14px_36px_-10px_rgba(0,60,160,0.22),0_4px_12px_-2px_rgba(0,60,160,0.08)] select-none"
+        >
           <IdeaSupportLogo variant="primary" size="md" />
+        </div>
+        <div className="justify-self-end pointer-events-auto">
+          <LanguageSwitcher compact />
         </div>
       </div>
 

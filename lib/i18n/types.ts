@@ -52,6 +52,18 @@ export interface Translations {
     heroSubtitle: string;
     heroCta: string;
     trustedBy: string;
+    servicesBadge: string;
+    servicesTitle: string;
+    servicesSubtitle: string;
+    servicesCta: string;
+    portfolioBadge: string;
+    portfolioTitle: string;
+    portfolioSubtitle: string;
+    portfolioCta: string;
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
   };
   contactModal: {
     freeBadge: string;

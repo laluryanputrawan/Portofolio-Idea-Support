@@ -6,6 +6,7 @@ import { MotionConfig } from "motion/react";
 import { Language, Translations } from "./types";
 import { idTranslations } from "./id";
 import { enTranslations } from "./en";
+import { getRouteSeo } from "../seo";
 
 interface LanguageContextType {
   language: Language;
@@ -19,9 +20,9 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 const STORAGE_KEY = "idea_support_lang";
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [language, setLanguageState] = useState<Language>("id");
   const [mounted, setMounted] = useState(false);
-  const pathname = usePathname();
 
   // Default saat website dibuka adalah ID (Indonesia).
   // Menggunakan sessionStorage agar pilihan bahasa tetap aktif selama sesi browsing
@@ -45,6 +46,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    const seo = getRouteSeo(pathname, language);
+    if (document.title !== seo.title) {
+      document.title = seo.title;
+    }
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && metaDesc.getAttribute("content") !== seo.description) {
+      metaDesc.setAttribute("content", seo.description);
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && ogTitle.getAttribute("content") !== seo.title) {
+      ogTitle.setAttribute("content", seo.title);
+    }
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && ogDesc.getAttribute("content") !== seo.description) {
+      ogDesc.setAttribute("content", seo.description);
+    }
+  }, [pathname, language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     try {
@@ -58,23 +78,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const dict = useMemo(() => {
     return language === "en" ? enTranslations : idTranslations;
   }, [language]);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const titleMap: Record<string, string> = {
-      "/": dict.meta.homeTitle,
-      "/layanan": dict.meta.servicesTitle,
-      "/portofolio": dict.meta.portfolioTitle,
-      "/tentang-kami": dict.meta.aboutTitle,
-      "/kontak": dict.meta.contactTitle,
-      "/klien-kami": dict.meta.clientsTitle,
-      "/tim": dict.meta.teamTitle,
-    };
-    const nextTitle = titleMap[pathname || "/"];
-    if (nextTitle) {
-      document.title = nextTitle;
-    }
-  }, [mounted, pathname, dict]);
 
   // Nested property lookup helper: t("nav.home")
   const t = (path: string, fallback?: string): string => {

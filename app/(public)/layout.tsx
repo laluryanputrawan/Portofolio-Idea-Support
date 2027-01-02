@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/context";
 import FloatingChat from "@/components/FloatingChat";
+import { buildRouteMetadata } from "@/lib/seo";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
@@ -18,9 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Idea.support — Membantu Bisnis Membangun Produk Digital",
-  description:
-    "Kami adalah tim yang mengerjakan pembuatan web, aplikasi mobile, dan produk digital untuk bisnis. Prosesnya jelas dari brief sampai rilis, dengan hasil yang rapi dan siap dipakai.",
+  ...buildRouteMetadata("/"),
   keywords: [
     "Idea.support",
     "Produk Digital",

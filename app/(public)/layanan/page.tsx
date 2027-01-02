@@ -146,7 +146,7 @@ export default function LayananPage() {
               <span className="text-[#38BDF8] font-bold text-lg sm:text-xl leading-none">]</span>
             </div>
             <WordReveal
-              as="h2"
+              as="h1"
               className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
             >
               {dict.services.heroTitle}
@@ -195,9 +195,9 @@ export default function LayananPage() {
 
                     {/* Title dengan Animasi Warna */}
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#004CD3] transition-colors duration-200">
+                      <h2 className="text-xl font-bold text-slate-900 group-hover:text-[#004CD3] transition-colors duration-200">
                         {service.name}
-                      </h3>
+                      </h2>
                       {service.badge && (
                         <span className="text-[10px] font-bold text-[#004CD3] bg-blue-50 border border-blue-200/60 px-2 py-0.5 rounded-full shrink-0">
                           {service.badge}
@@ -344,7 +344,7 @@ export default function LayananPage() {
 
                       {/* Title & Duration */}
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 mb-3">
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h2>
                         <span className="text-xs text-slate-300 font-normal">
                           {plan.durationBadge}
                         </span>
@@ -434,7 +434,7 @@ export default function LayananPage() {
 
                       {/* Title & Duration */}
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 mb-3">
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h2>
                         <span className="text-xs text-blue-200 font-normal">
                           {plan.durationBadge}
                         </span>
@@ -514,7 +514,7 @@ export default function LayananPage() {
 
                       {/* Title & Duration */}
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 mb-3">
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h3>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{plan.title}</h2>
                         <span className="text-xs text-slate-300 font-normal">
                           {plan.durationBadge}
                         </span>
@@ -586,7 +586,7 @@ export default function LayananPage() {
                   ? "TRUSTED BY 120+ STARTUPS, BRANDS & AGENCIES"
                   : "DIPERCAYA 120+ STARTUP, BRAND FMCG, DAN AGENSI DIGITAL"}
               </p>
-              <WordReveal as="h3" className="text-2xl sm:text-3xl font-bold text-white mb-10">
+              <WordReveal as="h2" className="text-2xl sm:text-3xl font-bold text-white mb-10">
                 {language === "en"
                   ? "All Packages Include idea.support Industry Standards"
                   : "Semua Paket Sudah Termasuk Standar Industri idea.support"}
@@ -604,7 +604,7 @@ export default function LayananPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[0].title}</h4>
+                  <h3 className="text-sm font-bold text-white mb-1.5">{industryStandards[0].title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[0].desc}</p>
                 </MotionCard>
 
@@ -619,7 +619,7 @@ export default function LayananPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                   </div>
-                  <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[1].title}</h4>
+                  <h3 className="text-sm font-bold text-white mb-1.5">{industryStandards[1].title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[1].desc}</p>
                 </MotionCard>
 
@@ -634,7 +634,7 @@ export default function LayananPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4 4 4 0 014-4 4 4 0 014 4 4 4 0 01-4 4zm0 0l13-13a2.828 2.828 0 00-4-4L3 17" />
                     </svg>
                   </div>
-                  <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[2].title}</h4>
+                  <h3 className="text-sm font-bold text-white mb-1.5">{industryStandards[2].title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[2].desc}</p>
                 </MotionCard>
 
@@ -649,7 +649,7 @@ export default function LayananPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
                     </svg>
                   </div>
-                  <h4 className="text-sm font-bold text-white mb-1.5">{industryStandards[3].title}</h4>
+                  <h3 className="text-sm font-bold text-white mb-1.5">{industryStandards[3].title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">{industryStandards[3].desc}</p>
                 </MotionCard>
               </CardsReveal>
@@ -665,7 +665,7 @@ export default function LayananPage() {
                   </span>
                   <span className="text-[#38BDF8] font-bold text-sm leading-none">]</span>
                 </div>
-                <WordReveal as="h3" className="text-xl sm:text-2xl font-bold text-white">
+                <WordReveal as="h2" className="text-xl sm:text-2xl font-bold text-white">
                   {dict.services.faq.title}
                 </WordReveal>
                 {dict.services.faq.subtitle && (
@@ -708,9 +708,9 @@ export default function LayananPage() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300">
                   {language === "en" ? "CUSTOM & ENTERPRISE" : "KUSTOM & SKALA BESAR"}
                 </span>
-                <h4 className="text-lg sm:text-xl font-bold text-white mt-1">
+                <h2 className="text-lg sm:text-xl font-bold text-white mt-1">
                   {dict.services.ctaBanner.title}
-                </h4>
+                </h2>
                 <p className="text-xs text-slate-300 mt-1 max-w-xl">
                   {dict.services.ctaBanner.subtitle}
                 </p>
