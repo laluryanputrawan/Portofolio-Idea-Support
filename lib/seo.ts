@@ -7,6 +7,7 @@ export interface RouteSeoEntry {
 }
 
 export const SITE_URL = "https://ideasup.tech";
+export const OG_IMAGE_URL = `${SITE_URL}/web-app-manifest-512x512.png`;
 
 const DEFAULT_ENTRY: Record<Language, RouteSeoEntry> = {
   id: {
@@ -127,6 +128,7 @@ export function buildRouteMetadata(pathname: string): Metadata {
   const url = normalized === "/" ? SITE_URL : `${SITE_URL}${normalized}`;
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: seo.title,
     description: seo.description,
     openGraph: {
@@ -136,11 +138,20 @@ export function buildRouteMetadata(pathname: string): Metadata {
       siteName: "idea.support",
       title: seo.title,
       description: seo.description,
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          width: 512,
+          height: 512,
+          alt: "idea.support — Digital Product Studio & Web Agency",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: seo.title,
       description: seo.description,
+      images: [OG_IMAGE_URL],
     },
   };
 }
